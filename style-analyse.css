@@ -1,311 +1,685 @@
+
 /* =========================================
-   N.E.X.U.S. – INTERNES NETZWERK
+   N.E.X.U.S. – ANALYSEPRÜFUNG
    ========================================= */
 
-.netzwerk-seite {
-    min-height: 100vh;
-    margin: 0;
+@import url("style-cybersicherheit.css");
 
-    background:
-        radial-gradient(
-            circle at center,
-            #0d1c29 0%,
-            #071019 50%,
-            #020609 100%
-        );
 
-    color: #d8e5ed;
+/* VERBORGENE ELEMENTE */
 
-    font-family: Arial, sans-serif;
-
-    display: flex;
-    flex-direction: column;
+[hidden] {
+    display: none !important;
 }
 
 
 /* =========================================
-   OBERE SYSTEMLEISTE
+   AUFGABENBOXEN
    ========================================= */
 
-.systemleiste {
+.analyse-box {
+
     position: relative;
-    z-index: 10;
 
-    width: 100%;
+    margin: 30px 0;
+    padding: 30px;
 
-    background: rgba(2, 8, 13, 0.96);
+    background: rgba(5, 15, 29, 0.94);
 
-    border-bottom: 1px solid #31566d;
+    border: 1px solid rgba(112, 160, 195, 0.35);
+    border-radius: 8px;
 
-    box-shadow:
-        0 5px 25px rgba(0, 0, 0, 0.5);
+    color: #dce5ed;
+
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+
+}
+
+.analyse-box h2 {
+
+    margin: 10px 0 20px;
+
+    color: #e0e9f2;
+
+    letter-spacing: 1px;
+
+}
+
+.analyse-box p {
+
+    line-height: 1.7;
+
+}
+
+.analyse-kennung {
+
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    color: #62c6b0;
+
+}
+
+.analyse-box .nexus-button {
+
+    margin-top: 20px;
+
 }
 
 
-.systemleiste-oben {
-    min-height: 75px;
+/* =========================================
+   VIER BILDER – EIN WORT
+   ========================================= */
 
-    padding: 12px 5%;
+.bilderraetsel {
 
     display: grid;
 
-    grid-template-columns:
-        1fr auto 1fr;
+    grid-template-columns: repeat(2, 1fr);
 
-    align-items: center;
+    gap: 12px;
 
-    gap: 25px;
+    max-width: 550px;
+
+    margin: 25px auto;
+
+}
+
+.bilderraetsel img {
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    object-fit: cover;
+
+    background: #101e30;
+
+    border: 1px solid #536e88;
+
+    border-radius: 4px;
+
 }
 
 
 /* =========================================
-   STATUS LINKS
+   EINGABEFELD
    ========================================= */
 
-.systemstatus-kopf {
+.analyse-eingabe {
+
     display: flex;
-    flex-direction: column;
 
-    gap: 7px;
+    flex-wrap: wrap;
 
-    color: #718c9c;
-
-    font-size: 9px;
-
-    letter-spacing: 1.5px;
-}
-
-
-.systemstatus-kopf div {
-    display: flex;
+    justify-content: center;
     align-items: center;
 
-    gap: 5px;
+    gap: 15px;
+
+    margin: 25px 0;
+
 }
 
+.analyse-eingabe input {
 
-.systemstatus-kopf strong {
-    color: #7caf91;
-}
+    width: 250px;
+    max-width: 100%;
 
+    box-sizing: border-box;
 
-.status-punkt {
-    width: 6px;
-    height: 6px;
+    padding: 13px;
 
-    margin-right: 3px;
+    background: #081321;
 
-    background: #79a98e;
+    border: 1px solid #62809c;
 
-    border-radius: 50%;
+    border-radius: 4px;
 
-    box-shadow:
-        0 0 7px rgba(121, 169, 142, 0.7);
-}
+    color: #ffffff;
 
-
-/* =========================================
-   N.E.X.U.S. OBEN MITTIG
-   ========================================= */
-
-.nexus-name {
-    color: #c7deea;
-
-    font-size: 25px;
-    font-weight: bold;
-
-    letter-spacing: 7px;
+    font-size: 16px;
 
     text-align: center;
 
-    white-space: nowrap;
+    outline: none;
+
+}
+
+.analyse-eingabe input:focus {
+
+    border-color: #62c6b0;
+
+    box-shadow: 0 0 8px rgba(98, 198, 176, 0.3);
+
+}
+
+.analyse-eingabe .nexus-button {
+
+    margin: 0;
+
+}
+
+
+/* FEHLERMELDUNGEN */
+
+.analyse-fehler {
+
+    color: #ff8585;
+
+    background: rgba(150, 25, 25, 0.15);
+
+    border-left: 3px solid #c64b4b;
+
+    padding: 12px;
+
+    margin-top: 15px;
+
 }
 
 
 /* =========================================
-   BENUTZER RECHTS
+   UMSCHLAGFREIGABE
    ========================================= */
 
-.benutzer-info {
+#umschlag-freigabe {
+
+    text-align: center;
+
+}
+
+.ghost-symbol {
+
+    display: block;
+
+    width: 180px;
+    max-width: 80%;
+
+    height: auto;
+
+    margin: 25px auto;
+
+    object-fit: contain;
+
+}
+
+
+/* =========================================
+   EINSATZDATEN
+   ========================================= */
+
+.einsatzdaten {
+
+    padding: 18px 22px;
+
+    margin: 20px 0;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    border-left: 3px solid #62c6b0;
+
+}
+
+.einsatzdaten p {
+
+    margin: 5px 0;
+
+    font-size: 14px;
+
+}
+
+.einsatzdaten strong {
+
+    color: #9fb6ca;
+
+}
+
+
+/* =========================================
+   DIGITALES BEWEISARCHIV
+   ========================================= */
+
+.beweis-archiv {
+
+    margin: 15px 0;
+
+    border: 1px solid #30475e;
+
+    border-radius: 5px;
+
+    background: rgba(11, 24, 40, 0.9);
+
+    overflow: hidden;
+
+}
+
+.beweis-archiv summary {
+
+    padding: 18px;
+
+    cursor: pointer;
+
+    color: #cbdce9;
+
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+
+    background: rgba(43, 71, 96, 0.25);
+
+}
+
+.beweis-archiv summary:hover {
+
+    background: rgba(62, 100, 130, 0.3);
+
+}
+
+.beweis-archiv[open] summary {
+
+    border-bottom: 1px solid #30475e;
+
+    color: #62c6b0;
+
+}
+
+.archiv-inhalt {
+
+    padding: 20px;
+
+}
+
+
+/* =========================================
+   TABELLEN
+   ========================================= */
+
+.tabellen-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+.analyse-tabelle {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+    font-size: 14px;
+
+}
+
+.analyse-tabelle th {
+
+    padding: 12px;
+
+    color: #b6d6e8;
+
+    background: #172d42;
+
+    border: 1px solid #354b60;
+
+}
+
+.analyse-tabelle td {
+
+    padding: 12px;
+
+    border: 1px solid #304357;
+
+    line-height: 1.5;
+
+    vertical-align: top;
+
+}
+
+.analyse-tabelle tbody tr:nth-child(even) {
+
+    background: rgba(70, 100, 130, 0.08);
+
+}
+
+
+/* =========================================
+   VIDEO UND AUDIO
+   ========================================= */
+
+.analyse-video {
+
+    display: block;
+
+    width: 100%;
+    max-width: 750px;
+
+    margin: 20px auto;
+
+    background: #000000;
+
+    border: 1px solid #405a72;
+
+    border-radius: 4px;
+
+}
+
+.messwert {
+
+    padding: 15px;
+
+    margin: 12px 0;
+
+    background: rgba(0, 0, 0, 0.2);
+
+    border: 1px solid #304357;
+
+    border-radius: 4px;
+
+}
+
+.messwert h4 {
+
+    margin: 0 0 12px;
+
+    font-size: 14px;
+
+    color: #b6c8d8;
+
+}
+
+.messwert audio {
+
+    display: block;
+
+    width: 100%;
+
+    max-width: 600px;
+
+}
+
+
+/* =========================================
+   GEFAHRENEINSCHÄTZUNG
+   ========================================= */
+
+.gefahren-legende {
+
     display: flex;
-    flex-direction: column;
 
-    align-items: flex-end;
+    flex-wrap: wrap;
 
-    gap: 7px;
+    gap: 10px;
 
-    color: #718c9c;
+    margin: 25px 0;
 
-    font-size: 9px;
+}
 
-    letter-spacing: 1.5px;
+.gefahren-legende span {
+
+    padding: 8px 12px;
+
+    border: 1px solid currentColor;
+
+    border-radius: 4px;
+
+    font-size: 12px;
+
+}
+
+.stufe-keine {
+
+    color: #72c99b;
+
+}
+
+.stufe-gering {
+
+    color: #e5d477;
+
+}
+
+.stufe-mittel {
+
+    color: #e5a060;
+
+}
+
+.stufe-hoch {
+
+    color: #ee7474;
+
+}
+
+.gefahren-bereich {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding: 18px;
+
+    margin: 12px 0;
+
+    background: rgba(12, 27, 44, 0.95);
+
+    border: 1px solid #354e65;
+
+    border-left: 3px solid #7895ac;
+
+    border-radius: 4px;
+
+}
+
+.gefahren-bereich h3 {
+
+    margin: 5px 0;
+
+    font-size: 18px;
+
+}
+
+.bereich-kennung {
+
+    color: #92aabd;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+}
+
+.gefahren-bereich select {
+
+    width: 220px;
+
+    max-width: 100%;
+
+    padding: 12px;
+
+    background: #081421;
+
+    color: #dce5ed;
+
+    border: 1px solid #526b81;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+}
+
+.gefahren-bereich select:focus {
+
+    outline: 1px solid #62c6b0;
+
 }
 
 
-.benutzer-info strong {
-    color: #c1d9e5;
+/* FARBLICHE DARSTELLUNG DER AUSWAHL */
+
+.gefahren-bereich[data-stufe="keine"] {
+
+    border-left-color: #72c99b;
+
+}
+
+.gefahren-bereich[data-stufe="gering"] {
+
+    border-left-color: #e5d477;
+
+}
+
+.gefahren-bereich[data-stufe="mittel"] {
+
+    border-left-color: #e5a060;
+
+}
+
+.gefahren-bereich[data-stufe="hoch"] {
+
+    border-left-color: #ee7474;
+
 }
 
 
 /* =========================================
-   NAVIGATION
+   PRÜFUNGSABSCHLUSS
    ========================================= */
-.navigation .nav-aktiv {
-    color: #c7deea;
 
-    border-bottom-color: #5685a0;
+.analyse-abschluss {
 
-    background: rgba(70,120,150,0.06);
+    text-align: center;
+
+    border-color: #62c6b0;
+
+    box-shadow: 0 0 25px rgba(98, 198, 176, 0.12);
+
 }
 
-.navigation {
+.code-beschriftung {
+
+    margin-top: 30px;
+
+    font-size: 12px;
+
+    letter-spacing: 4px;
+
+    color: #9fb6ca;
+
+}
+
+.analyse-code {
+
     display: flex;
 
     justify-content: center;
 
-    border-top:
-        1px solid rgba(70, 110, 135, 0.22);
+    gap: 12px;
+
+    margin: 20px auto 30px;
+
 }
 
-
-.navigation a {
-    padding: 14px 30px;
-
-    color: #8ca8b8;
-
-    text-decoration: none;
-
-    font-size: 11px;
-
-    letter-spacing: 3px;
-
-    transition: 0.25s;
-
-    border-bottom:
-        2px solid transparent;
-}
-
-
-.navigation a:hover {
-    color: #d0e4ed;
-
-    background:
-        rgba(70, 120, 150, 0.08);
-
-    border-bottom-color: #5685a0;
-}
-
-/* =========================================
-   DROPDOWN – AUS- UND WEITERBILDUNG
-   ========================================= */
-
-.nav-dropdown {
-    position: relative;
+.analyse-code span {
 
     display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    width: 65px;
+    height: 85px;
+
+    background: #081a29;
+
+    border: 1px solid #62c6b0;
+
+    border-radius: 5px;
+
+    color: #d8fff4;
+
+    font-size: 42px;
+
+    font-weight: bold;
+
+    box-shadow: 0 0 12px rgba(98, 198, 176, 0.15);
+
+}
+
+.ghost-abschluss {
+
+    margin: 30px 0;
+
+    color: #a9bdcc;
+
+    font-style: italic;
+
 }
 
 
-.nav-dropdown-button {
-    padding: 14px 30px;
+/* =========================================
+   MOBILE DARSTELLUNG
+   ========================================= */
 
-    background: transparent;
+@media (max-width: 600px) {
 
-    border: none;
-    border-bottom: 2px solid transparent;
+    .analyse-box {
 
-    color: #8ca8b8;
+        padding: 18px;
 
-    font-family: inherit;
+    }
 
-    font-size: 11px;
+    .archiv-inhalt {
 
-    letter-spacing: 3px;
+        padding: 12px;
 
-    cursor: pointer;
+    }
 
-    transition: 0.25s;
-}
+    .gefahren-bereich {
 
+        flex-direction: column;
 
-.dropdown-pfeil {
-    margin-left: 8px;
+        align-items: stretch;
 
-    font-size: 7px;
-}
+    }
 
+    .gefahren-bereich select {
 
-.nav-dropdown-button:hover {
-    color: #d0e4ed;
+        width: 100%;
 
-    background:
-        rgba(70, 120, 150, 0.08);
+    }
 
-    border-bottom-color: #5685a0;
-}
+    .analyse-tabelle {
 
+        min-width: 500px;
 
-/* Ausgeklapptes Menü */
+    }
 
-.nav-dropdown-inhalt {
-    position: absolute;
+    .analyse-eingabe input {
 
-    top: 100%;
-    left: 0;
+        width: 100%;
 
-    min-width: 100%;
+    }
 
-    display: none;
+    .analyse-code span {
 
-    background:
-        rgba(3, 10, 16, 0.98);
+        width: 55px;
+        height: 70px;
 
-    border: 1px solid #29485a;
+        font-size: 34px;
 
-    box-shadow:
-        0 8px 20px
-        rgba(0, 0, 0, 0.45);
+    }
 
-    z-index: 100;
-}
-
-
-.nav-dropdown-inhalt a {
-    display: block;
-
-    padding: 15px 25px;
-
-    color: #8ca8b8;
-
-    text-decoration: none;
-
-    font-size: 10px;
-
-    letter-spacing: 2px;
-
-    white-space: nowrap;
-
-    border-bottom: none;
-}
-
-
-.nav-dropdown-inhalt a:hover {
-    color: #d0e4ed;
-
-    background:
-        rgba(70, 120, 150, 0.12);
-}
-
-
-/* Menü öffnen */
-
-.nav-dropdown.offen .nav-dropdown-inhalt {
-    display: block;
-}
-
-
-.nav-dropdown.offen .dropdown-pfeil {
-    display: inline-block;
-
-    transform: rotate(180deg);
 }

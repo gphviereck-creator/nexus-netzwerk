@@ -1,253 +1,727 @@
+
 <!DOCTYPE html>
 <html lang="de">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>N.E.X.U.S. – Cybersicherheit</title>
+
     <link rel="stylesheet" href="style-cybersicherheit.css">
 </head>
 
-<body class="netzwerk-seite">
+<body class="cybersicherheit-seite">
 
-<header class="systemleiste">
-    <div class="systemleiste-oben">
-        <div class="systemstatus-kopf">
-            <div><span class="status-punkt"></span>
-                NETZWERK: <strong>ONLINE</strong></div>
-            <div><span class="status-punkt"></span>
-                VERBINDUNG: <strong>GESICHERT</strong></div>
-        </div>
+    <!-- =====================================
+         SYSTEMKOPF
+         ===================================== -->
 
-        <div class="nexus-name">N.E.X.U.S.</div>
+    <header class="systemleiste">
 
-        <div class="benutzer-info">
-            <span>RANG: <strong>NOVIZE</strong></span>
-            <span>BENUTZER: <strong>TEAM GEISTERFÜCHSE</strong></span>
-        </div>
-    </div>
+        <div class="systemleiste-oben">
 
-    <nav class="navigation">
-        <a href="netzwerk.html">START</a>
-        <a href="#">NACHRICHTEN</a>
+            <div class="systemstatus-kopf">
 
-        <div class="nav-dropdown">
-            <button class="nav-dropdown-button nav-aktiv" type="button">
-                AUS- UND WEITERBILDUNG ▼
-            </button>
-            <div class="nav-dropdown-inhalt">
-                <a href="pruefungen.html">PRÜFUNGSMODUL</a>
-            </div>
-        </div>
-
-        <a href="#">ARCHIV</a>
-    </nav>
-</header>
-
-<main class="cyber-hauptbereich">
-    <div class="nexus-wasserzeichen"></div>
-
-    <section class="cyber-inhalt">
-
-        <div class="pruefungs-kopf">
-            <p class="pruefungs-nummer">PRÜFUNG 04</p>
-            <h1>CYBERSICHERHEIT</h1>
-            <p class="pruefungs-beschreibung">
-                Digitale Systeme schützen
-            </p>
-        </div>
-
-        <!-- EINLEITUNGSVIDEO -->
-        <section class="auftragsfenster" id="schritt-1">
-            <p class="fenster-titel">EINLEITUNG · GHOST</p>
-
-            <div class="video-platzhalter" id="video-platzhalter">
-                <span>VIDEO WIRD NOCH EINGEFÜGT</span>
-            </div>
-
-            <!-- Später den Platzhalter durch ein Video ersetzen -->
-
-            <button class="nexus-button" id="weiter-1" type="button">
-                WEITER
-            </button>
-        </section>
-
-        <!-- NACHRICHTEN -->
-        <section class="auftragsfenster versteckt" id="schritt-2">
-            <p class="fenster-titel">NACHRICHTENKONTROLLE</p>
-
-            <p class="aufgaben-text">
-                Überprüft eure Nachrichten.
-            </p>
-
-            <button class="nexus-button" id="weiter-2" type="button">
-                WEITER
-            </button>
-        </section>
-
-        <!-- PHISHING -->
-        <section class="auftragsfenster versteckt" id="schritt-3">
-            <p class="fenster-titel">PHISHING-KONTROLLE</p>
-
-            <p class="aufgaben-text">
-                3 Nachrichten sind echt.
-                Prüft, ob ihr auf dem richtigen Weg seid.
-            </p>
-
-            <label for="phishing-code">PRÜFCODE</label>
-            <input type="text" id="phishing-code"
-                   inputmode="numeric" maxlength="3"
-                   autocomplete="off">
-
-            <button class="nexus-button" id="phishing-pruefen"
-                    type="button">
-                BESTÄTIGEN
-            </button>
-
-            <p class="fehlermeldung" id="phishing-fehler" role="alert">
-                Code nicht erkannt.
-            </p>
-
-            <!-- ZUGRIFFSPROTOKOLLE -->
-            <div class="ergebnis-bereich versteckt" id="protokoll-bereich">
-                <p class="aufgaben-text">
-                    Prüft die Zugriffsprotokolle,
-                    um den Eindringling zu entlarven.
-                </p>
-
-                <div class="protokoll-bilder">
-                    <div class="bild-platzhalter">
-                        ZUGRIFFSPROTOKOLL 01
-                        <small>Bild später einfügen</small>
-                    </div>
-                    <div class="bild-platzhalter">
-                        ZUGRIFFSPROTOKOLL 02
-                        <small>Bild später einfügen</small>
-                    </div>
-                    <div class="bild-platzhalter">
-                        ZUGRIFFSPROTOKOLL 03
-                        <small>Bild später einfügen</small>
-                    </div>
+                <div>
+                    <span class="status-punkt"></span>
+                    NETZWERK:
+                    <strong>ONLINE</strong>
                 </div>
 
-                <p class="aufgaben-text">
-                    Welcher Benutzer ist der Eindringling?
-                </p>
-
-                <div class="auswahl-bereich">
-                    <label>
-                        <input type="radio" name="eindringling" value="1">
-                        Benutzer 01
-                    </label>
-                    <label>
-                        <input type="radio" name="eindringling" value="2">
-                        Benutzer 02
-                    </label>
-                    <label>
-                        <input type="radio" name="eindringling" value="3">
-                        Benutzer 03
-                    </label>
+                <div>
+                    <span class="status-punkt"></span>
+                    VERBINDUNG:
+                    <strong>GESICHERT</strong>
                 </div>
 
-                <button class="nexus-button" id="eindringling-pruefen"
-                        type="button">
-                    AUSWAHL BESTÄTIGEN
-                </button>
-
-                <p class="fehlermeldung" id="eindringling-fehler"
-                   role="alert">
-                    Eindringling nicht erkannt.
-                </p>
             </div>
-        </section>
 
-        <!-- GEGENMASSNAHMEN -->
-        <section class="auftragsfenster versteckt" id="schritt-4">
-            <p class="fenster-titel">SYSTEMSICHERUNG</p>
-
-            <p class="aufgaben-text">
-                Aktiviert Gegenmaßnahmen.
-            </p>
-
-            <label for="gegenmassnahme-code">
-                AKTIVIERUNGSCODE
-            </label>
-
-            <input type="text" id="gegenmassnahme-code"
-                   autocomplete="off">
-
-            <button class="nexus-button" id="gegenmassnahme-pruefen"
-                    type="button">
-                AKTIVIEREN
-            </button>
-
-            <p class="fehlermeldung" id="gegenmassnahme-fehler"
-               role="alert">
-                Aktivierungscode nicht erkannt.
-            </p>
-
-            <div class="ergebnis-bereich versteckt" id="bestaetigung">
-                <p class="erfolg-text">
-                    BESTÄTIGT: GEGENMASSNAHMEN AKTIVIERT.
-                    EINDRINGLING ENTFERNT.
-                </p>
-
-                <button class="nexus-button" id="weiter-3" type="button">
-                    WEITER
-                </button>
+            <div class="nexus-name">
+                N.E.X.U.S.
             </div>
-        </section>
 
-        <!-- ABSCHLUSS -->
-        <section class="auftragsfenster versteckt" id="abschluss-bereich">
-            <p class="erfolg-text">
-                ✓ PRÜFUNG DIGITAL ABGESCHLOSSEN
-            </p>
+            <div class="benutzer-info">
 
-            <p class="aufgaben-text">
-                Die Prüfung Cybersicherheit wurde abgeschlossen.
-                Die nächste Prüfung wurde freigeschaltet.
-            </p>
+                <span>
+                    RANG:
+                    <strong>NOVIZE</strong>
+                </span>
 
-            <a href="pruefungen.html" class="nexus-button">
-                ZUR PRÜFUNGSÜBERSICHT
+                <span>
+                    BENUTZER:
+                    <strong>TEAM GEISTERFÜCHSE</strong>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+            <a href="netzwerk.html">
+                START
             </a>
-        </section>
 
-    </section>
+            <a href="postfach.html">
+                NACHRICHTEN
+            </a>
 
-    <!-- HINWEISE -->
-    <aside class="hinweisleiste">
-        <p class="hinweisleiste-titel">HINWEISE</p>
+            <div class="nav-dropdown">
 
-        <button class="hinweis-button" data-hinweis="1"
-                type="button">HINWEIS 01</button>
-        <button class="hinweis-button" data-hinweis="2"
-                type="button">HINWEIS 02</button>
-        <button class="hinweis-button" data-hinweis="3"
-                type="button">HINWEIS 03</button>
-    </aside>
-</main>
+                <button
+                    class="nav-dropdown-button nav-aktiv"
+                    type="button">
 
-<!-- HINWEISFENSTER -->
-<div class="hinweis-fenster" id="hinweis-fenster">
-    <div class="hinweis-dialog" role="dialog"
-         aria-modal="true" aria-labelledby="hinweis-titel">
+                    AUS- UND WEITERBILDUNG
 
-        <div class="hinweis-dialog-kopf">
-            <span id="hinweis-titel">HINWEIS</span>
-            <button id="hinweis-schliessen" type="button"
-                    aria-label="Hinweis schließen">×</button>
+                    <span class="dropdown-pfeil">
+                        ▼
+                    </span>
+
+                </button>
+
+                <div class="nav-dropdown-inhalt">
+
+                    <a href="pruefungen.html">
+                        PRÜFUNGSMODUL
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#">
+                ARCHIV
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         HAUPTBEREICH
+         ===================================== -->
+
+    <main class="cyber-hauptbereich">
+
+        <div class="nexus-wasserzeichen"></div>
+
+
+        <!-- HINWEISBUTTONS -->
+
+        <div class="hinweis-buttons">
+
+            <button type="button" id="hinweis-1">
+                1
+            </button>
+
+            <button type="button" id="hinweis-2">
+                2
+            </button>
+
+            <button type="button" id="hinweis-3">
+                3
+            </button>
+
         </div>
 
-        <p id="hinweis-text"></p>
-    </div>
+
+        <!-- HINWEISFENSTER -->
+
+        <div id="hinweis-fenster" hidden>
+
+            <button
+                type="button"
+                id="hinweis-schliessen"
+                aria-label="Hinweis schließen">
+
+                ×
+
+            </button>
+
+            <h3 id="hinweis-titel">
+                Hinweis
+            </h3>
+
+            <p id="hinweis-text"></p>
+
+            <div class="hinweis-navigation">
+
+                <button
+                    type="button"
+                    id="hinweis-zurueck"
+                    class="nexus-button"
+                    hidden>
+
+                    ZURÜCK
+
+                </button>
+
+                <button
+                    type="button"
+                    id="hinweis-weiter"
+                    class="nexus-button"
+                    hidden>
+
+                    WEITER
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PRÜFUNGSINHALT
+             ===================================== -->
+
+        <section class="cyber-inhalt">
+
+            <div class="pruefungs-kopf">
+
+                <p class="pruefungs-nummer">
+                    PRÜFUNG 04
+                </p>
+
+                <h1>
+                    CYBERSICHERHEIT
+                </h1>
+
+                <p class="pruefungs-beschreibung">
+                    Digitale Systeme schützen
+                </p>
+
+            </div>
+
+
+            <!-- =====================================
+                 AUFTRAGSFENSTER
+                 ===================================== -->
+
+            <div class="auftragsfenster">
+
+
+                <!-- SCHRITT 1 – EINLEITUNG -->
+
+                <div id="schritt-1">
+
+                    <p class="fenster-titel">
+                        EINLEITUNG · GHOST
+                    </p>
+
+                    <div class="video-platzhalter"
+                         id="video-platzhalter">
+
+                        VIDEO WIRD NOCH EINGEFÜGT
+
+                    </div>
+
+                    <button
+                        id="weiter-1"
+                        class="nexus-button"
+                        type="button">
+
+                        WEITER
+
+                    </button>
+
+                </div>
+
+
+                <!-- SCHRITT 2 – NACHRICHTEN -->
+
+                <div id="schritt-2" hidden>
+
+                    <div class="trennlinie"></div>
+
+                    <p class="fenster-titel">
+                        NACHRICHTENKONTROLLE
+                    </p>
+
+                    <p class="anweisung">
+                        Ihr habt inzwischen bestimmt mehrere neue Nachichten. Bis ihr im Verlauf eurer Ausbildung eigene Benutzerkonten und damit auch Postfächer bekommt habt ihr ein Teampostfach. Das Passwort hierfür ist der Deckname des von mir genannte Technikspezialisten. Das Passwort wird klein geschrieben.
+                    </p>
+
+                    <a
+                       href="postfach.html"
+                       target="_blank"
+                       rel="noopener"
+                       class="nexus-button">
+
+                         ZUM POSTFACH
+
+                    </a>
+
+                    <button
+                        id="weiter-2"
+                        class="nexus-button"
+                        type="button">
+
+                        WEITER
+
+                    </button>
+
+                </div>
+
+
+                <!-- SCHRITT 3 – PHISHING -->
+
+                <div
+                    id="schritt-3"
+                    class="passwort-bereich"
+                    hidden>
+
+                    <div class="trennlinie"></div>
+
+                    <p class="fenster-titel">
+                        PHISHING-KONTROLLE
+                    </p>
+
+                    <p class="anweisung">
+                        Ihr solltet immer auf der Hut sein und euren Nachichten nicht leichtfertig vertrauen. Findet heraus welche der Nachichten phishing ist. Die Nummer der anderen bilden in aufsteigender Reihenfolge den Prüfcode.
+                    </p>
+
+                    <label for="phishing-code">
+                        PRÜFCODE
+                    </label>
+
+                    <input
+                        type="text"
+                        id="phishing-code"
+                        inputmode="numeric"
+                        maxlength="3"
+                        autocomplete="off">
+
+                    <button
+                        id="phishing-pruefen"
+                        class="nexus-button"
+                        type="button">
+
+                        BESTÄTIGEN
+
+                    </button>
+
+                    <p
+                        id="phishing-fehler"
+                        class="passwort-fehler"
+                        role="alert"
+                        hidden>
+
+                        Prüfcode nicht erkannt.
+
+                    </p>
+
+                </div>
+                <!-- SCHRITT 4 – ZUGRIFFSKONTROLLE -->
+
+<div
+    id="protokoll-bereich"
+    class="passwort-bereich"
+    hidden>
+
+    <div class="trennlinie"></div>
+
+    <p class="abschluss-status">
+    ✓ KOMPROMITTIERTES BENUTZERKONTO IDENTIFIZIERT
+    </p>
+
+    <p class="fenster-titel">
+        ZUGRIFFSKONTROLLE
+    </p>
+
+    <p class="anweisung">
+
+       Wie in Nachicht 5 verkündet haben wir durch einen Angriff mittels phishing, 
+       aktuell einen Eindringling in unserem Netzwerk.
+
+        <br><br>
+
+        Cipher konnte den betroffenen Netzwerkbereich inzwischen eingrenzen.
+
+        <br><br>
+        Betroffen ist der Bereich des Projektes "Meerungeheuer", intern sind ddafür Kennzeichen mit "Nessie..." vergeben. Für diesen Bereich sind derzeit 13 Benutzer registriert.
+
+        <br><br>
+
+        Cipher hat euch folgende vertrauliche Dokumente
+        zur Verfügung gestellt:
+
+    </p>
+
+    <ul class="dokumenten-liste">
+
+        <li>Verzeichnis der registrierten Benutzer</li>
+
+        <li>Übersicht der Zugriffsberechtigungen</li>
+
+        <li>Zugriffsprotokoll</li>
+
+    </ul>
+
+    <p class="anweisung">
+
+        Vergleicht die vorliegenden Informationen
+        und ermittelt, über welches Benutzerkonto
+        sich der Eindringling unbefugten Zugriff
+        verschaffen konnte.
+
+        <br><br>
+
+        Gebt anschließend den Decknamen des
+        betroffenen Agenten kleingeschrieben ein.
+
+    </p>
+
+    <label for="eindringling-name">
+        DECKNAME
+    </label>
+
+    <input
+        type="text"
+        id="eindringling-name"
+        autocomplete="off">
+
+    <button
+        id="eindringling-pruefen"
+        class="nexus-button"
+        type="button">
+
+        BESTÄTIGEN
+
+    </button>
+
+    <p
+        id="eindringling-fehler"
+        class="passwort-fehler"
+        role="alert"
+        hidden>
+
+        Benutzerkonto nicht erkannt.
+
+    </p>
+
 </div>
 
-<footer class="netzwerk-footer">
-    <span>N.E.X.U.S. INTERN</span>
-    <span>PRÜFUNG 04 · CYBERSICHERHEIT</span>
-</footer>
 
-<script src="script-cybersicherheit.js"></script>
+               
+<!-- SCHRITT 5 – SYSTEMSICHERUNG -->
+
+<div
+    id="schritt-4"
+    class="passwort-bereich"
+    hidden>
+
+    <div class="trennlinie"></div>
+
+    <p class="abschluss-status">
+        ✓ KOMPROMITTIERTES BENUTZERKONTO IDENTIFIZIERT
+    </p>
+
+    <p class="fenster-titel">
+        SYSTEMSICHERUNG
+    </p>
+
+    <p class="anweisung">
+
+        Das kompromittierte Benutzerkonto wurde
+        erfolgreich identifiziert.
+
+        <br><br>
+
+        Um das interne Netzwerk wieder zu sichern,
+        müssen geeignete Gegenmaßnahmen
+        eingeleitet werden.
+
+        <br><br>
+
+        Wählt die drei geeigneten Sofortmaßnahmen aus.
+
+    </p>
+
+
+    <!-- GEGENMASSNAHMEN AUSWÄHLEN -->
+
+    <div class="auswahl-bereich massnahmen-auswahl">
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="1">
+            Sämtliche Zugriffsprotokolle löschen.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="2">
+            Das kompromittierte Benutzerkonto sperren.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="3">
+            Die Benutzeroberfläche aktualisieren.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="4">
+            Weitere Benutzer für das Projekt registrieren.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="5">
+            Aktive Sitzungen des betroffenen Kontos
+            beenden und Zugangsdaten zurücksetzen.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="6">
+            Die Forschungsdaten neu sortieren.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="7">
+            Betroffene Systeme und Zugriffsprotokolle
+            auf weitere Auffälligkeiten überprüfen.
+        </label>
+
+        <label>
+            <input type="checkbox"
+                   name="massnahme" value="8">
+            Die Zugriffsbeschränkungen aufheben.
+        </label>
+
+    </div>
+
+    <button
+        id="massnahmen-pruefen"
+        class="nexus-button"
+        type="button">
+
+        AUSWAHL BESTÄTIGEN
+
+    </button>
+
+    <p
+        id="massnahmen-fehler"
+        class="passwort-fehler"
+        role="alert"
+        hidden>
+
+        Die gewählten Maßnahmen sind nicht korrekt.
+
+    </p>
+
+
+    <!-- BINÄRCODE-RÄTSEL -->
+
+    <div id="binaer-bereich" hidden>
+
+        <div class="trennlinie"></div>
+
+        <p class="abschluss-status">
+            ✓ GEGENMASSNAHMEN BESTÄTIGT
+        </p>
+
+        <p class="fenster-titel">
+            MANUELLE AKTIVIERUNG
+        </p>
+
+        <p class="anweisung">
+
+            Die erforderlichen Gegenmaßnahmen wurden
+            ausgewählt. Aufgrund des Sicherheitsvorfalls
+            ist eine manuelle Aktivierung notwendig.
+
+            <br><br>
+
+            Das System hat zwei binäre Codesequenzen
+            ausgegeben.
+
+            Nutzt die euch zur Verfügung gestellten
+            Schulungsunterlagen, um diese zu entschlüsseln.
+
+        </p>
+
+
+        <!-- SCHLOSSCODE -->
+
+        <p class="fenster-titel">
+            CODESEQUENZ 01 · SCHLOSSCODE
+        </p>
+
+        <p class="anweisung">
+
+            Wandelt jedes Byte mithilfe der Stellenwerte
+            in eine Dezimalzahl um. Die drei Ergebnisse
+            ergeben den Code für das Zahlenschloss.
+
+        </p>
+
+        <div class="binaer-fenster">
+
+            <span>00000010</span>
+            <span>00000101</span>
+            <span>00000111</span>
+
+        </div>
+
+
+        <!-- AKTIVIERUNGSCODE -->
+
+        <p class="fenster-titel">
+            CODESEQUENZ 02 · AKTIVIERUNGSCODE
+        </p>
+
+        <p class="anweisung">
+
+            Verwendet die ASCII-Tabelle, um jedem
+            Byte den entsprechenden Buchstaben
+            zuzuordnen.
+
+            <br><br>
+
+            Gebt das entschlüsselte Wort ein,
+            um die Gegenmaßnahmen zu aktivieren.
+
+        </p>
+
+        <div class="binaer-fenster">
+
+            <span>01010011</span>
+            <span>01000011</span>
+            <span>01001000</span>
+            <span>01010101</span>
+            <span>01010100</span>
+            <span>01011010</span>
+
+        </div>
+
+        <label for="gegenmassnahme-code">
+            AKTIVIERUNGSCODE
+        </label>
+
+        <input
+            type="text"
+            id="gegenmassnahme-code"
+            autocomplete="off">
+
+        <button
+            id="gegenmassnahme-pruefen"
+            class="nexus-button"
+            type="button">
+
+            AKTIVIEREN
+
+        </button>
+
+        <p
+            id="gegenmassnahme-fehler"
+            class="passwort-fehler"
+            role="alert"
+            hidden>
+
+            Aktivierungscode nicht erkannt.
+
+        </p>
+
+    </div>
+
+</div>
+
+
+                <!-- BESTÄTIGUNG -->
+
+                <div id="bestaetigung" hidden>
+
+                    <div class="trennlinie"></div>
+
+                    <p class="abschluss-status">
+                        ✓ GEGENMASSNAHMEN AKTIVIERT
+                    </p>
+
+                    <p class="anweisung">
+                        Der Eindringling wurde entfernt.
+                        Das interne Netzwerk ist wieder
+                        gesichert.
+                    </p>
+
+                    <button
+                        id="weiter-3"
+                        class="nexus-button"
+                        type="button">
+
+                        WEITER
+
+                    </button>
+
+                </div>
+
+
+                <!-- ABSCHLUSS -->
+
+                <div
+                    id="abschluss-bereich"
+                    class="abschluss-bereich"
+                    hidden>
+
+                    <div class="trennlinie"></div>
+
+                    <p class="abschluss-status">
+                        ✓ PRÜFUNG DIGITAL ABGESCHLOSSEN
+                    </p>
+
+                    <p>
+                        Der Ausbildungsfortschritt wurde
+                        aktualisiert.
+                    </p>
+
+                    <a
+                        href="pruefungen.html"
+                        class="nexus-button zur-uebersicht">
+
+                        ZUR PRÜFUNGSÜBERSICHT
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+         ===================================== -->
+
+    <footer class="netzwerk-footer">
+
+        <span>
+            N.E.X.U.S. INTERN
+        </span>
+
+        <span>
+            PRÜFUNG 04 · CYBERSICHERHEIT
+        </span>
+
+    </footer>
+
+    <script src="script-cybersicherheit.js"></script>
+
 </body>
+
 </html>
+

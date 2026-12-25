@@ -75,5 +75,69 @@ body {
     .login-box button:hover {
         background-color: #101c26; border-color: #6fa8cf;
     }
+/* Position der Hinweisbuttons */
 
-    
+.hinweis-buttons {
+    position: fixed;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 100;
+}
+
+/* Gestaltung der Hinweisbuttons */
+
+.hinweis-buttons button {
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #10243d;
+    border: 2px solid silver;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.hinweis-buttons button:hover {
+    background-color: #245580;
+}
+
+/* Hinweisfenster */
+
+#hinweis-fenster {
+    position: fixed;
+    right: 85px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    max-width: calc(100vw - 120px);
+    padding: 20px;
+    background-color: #10243d;
+    border: 2px solid silver;
+    border-radius: 10px;
+    color: white;
+    z-index: 101;
+}
+
+#hinweis-fenster[hidden] {
+    display: none;
+}
+
+/* Schließen-Button */
+
+#hinweis-schliessen {
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    width: auto;
+    padding: 5px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}

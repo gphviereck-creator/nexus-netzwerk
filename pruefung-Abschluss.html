@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>N.E.X.U.S. – Prüfungsvorlage</title>
+
+    <link rel="stylesheet" href="style-pruefung-vorlage.css">
+</head>
+
+<body class="netzwerk-seite">
+
+    <!-- =====================================
+         SYSTEMKOPF
+         ===================================== -->
+
+    <header class="systemleiste">
+
+        <div class="systemleiste-oben">
+
+            <div class="systemstatus-kopf">
+
+                <div>
+                    <span class="status-punkt"></span>
+                    NETZWERK:
+                    <strong>ONLINE</strong>
+                </div>
+
+                <div>
+                    <span class="status-punkt"></span>
+                    VERBINDUNG:
+                    <strong>GESICHERT</strong>
+                </div>
+
+            </div>
+
+            <div class="nexus-name">
+                N.E.X.U.S.
+            </div>
+
+            <div class="benutzer-info">
+
+                <span>
+                    RANG:
+                    <strong>NOVIZE</strong>
+                </span>
+
+                <span>
+                    BENUTZER:
+                    <strong>TEAM GEISTERFÜCHSE</strong>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+            <a href="netzwerk.html">
+                START
+            </a>
+
+            <a href="postfach.html">
+                NACHRICHTEN
+            </a>
+
+            <div class="nav-dropdown">
+
+                <button
+                    class="nav-dropdown-button nav-aktiv"
+                    type="button">
+
+                    AUS- UND WEITERBILDUNG
+
+                    <span class="dropdown-pfeil">
+                        ▼
+                    </span>
+
+                </button>
+
+                <div class="nav-dropdown-inhalt">
+
+                    <a href="pruefungen.html">
+                        PRÜFUNGSMODUL
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#">
+                ARCHIV
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         HAUPTBEREICH
+         ===================================== -->
+
+    <main class="cyber-hauptbereich">
+
+        <div class="nexus-wasserzeichen"></div>
+
+
+        <!-- HINWEISBUTTONS -->
+
+        <div class="hinweis-buttons">
+
+            <button type="button" id="hinweis-1">
+                1
+            </button>
+
+            <button type="button" id="hinweis-2">
+                2
+            </button>
+
+            <button type="button" id="hinweis-3">
+                3
+            </button>
+
+        </div>
+
+
+        <!-- HINWEISFENSTER -->
+
+        <div id="hinweis-fenster" hidden>
+
+            <button
+                type="button"
+                id="hinweis-schliessen"
+                aria-label="Hinweis schließen">
+
+                ×
+
+            </button>
+
+            <h3 id="hinweis-titel">
+                Hinweis
+            </h3>
+
+            <p id="hinweis-text"></p>
+
+            <div class="hinweis-navigation">
+
+                <button
+                    type="button"
+                    id="hinweis-zurueck"
+                    class="nexus-button"
+                    hidden>
+
+                    ZURÜCK
+
+                </button>
+
+                <button
+                    type="button"
+                    id="hinweis-weiter"
+                    class="nexus-button"
+                    hidden>
+
+                    WEITER
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- =====================================
+             PRÜFUNGSINHALT
+             ===================================== -->
+
+        <section class="cyber-inhalt">
+
+            <!-- PRÜFUNGSKOPF -->
+
+            <div class="pruefungs-kopf">
+
+                <p class="pruefungs-nummer">
+                    PRÜFUNG XX
+                </p>
+
+                <h1>
+                    PRÜFUNGSTITEL
+                </h1>
+
+                <p class="pruefungs-beschreibung">
+                    Beschreibung der Prüfung
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 BEGINN DER PRÜFUNGSAUFGABEN
+                 ================================= -->
+
+
+
+            <!-- HIER PRÜFUNGSINHALTE EINFÜGEN -->
+
+
+
+            <!-- =================================
+                 ENDE DER PRÜFUNGSAUFGABEN
+                 ================================= -->
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+         ===================================== -->
+
+    <footer class="netzwerk-footer">
+
+        <span>
+            N.E.X.U.S. INTERN
+        </span>
+
+        <span>
+            PRÜFUNG XX · PRÜFUNGSTITEL
+        </span>
+
+    </footer>
+
+
+    <script src="script-pruefung-vorlage.js"></script>
+
+</body>
+
+</html>

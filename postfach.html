@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>N.E.X.U.S. – Postfach</title>
+
+    <link rel="stylesheet" href="postfach.css">
+</head>
+
+<body class="postfach-seite">
+
+    <!-- =====================================
+         SYSTEMKOPF
+         ===================================== -->
+
+    <header class="systemleiste">
+
+        <div class="systemleiste-oben">
+
+            <div class="systemstatus-kopf">
+
+                <div>
+                    <span class="status-punkt"></span>
+                    NETZWERK:
+                    <strong>ONLINE</strong>
+                </div>
+
+                <div>
+                    <span class="status-punkt"></span>
+                    VERBINDUNG:
+                    <strong>GESICHERT</strong>
+                </div>
+
+            </div>
+
+            <div class="nexus-name">
+                N.E.X.U.S.
+            </div>
+
+            <div class="benutzer-info">
+
+                <span>
+                    RANG:
+                    <strong>NOVIZE</strong>
+                </span>
+
+                <span>
+                    BENUTZER:
+                    <strong>TEAM GEISTERFÜCHSE</strong>
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+            <a href="netzwerk.html">
+                START
+            </a>
+
+            <a href="postfach.html" class="nav-aktiv">
+                NACHRICHTEN
+            </a>
+
+            <div class="nav-dropdown">
+
+                <button
+                    class="nav-dropdown-button"
+                    type="button">
+
+                    AUS- UND WEITERBILDUNG
+
+                    <span class="dropdown-pfeil">
+                        ▼
+                    </span>
+
+                </button>
+
+                <div class="nav-dropdown-inhalt">
+
+                    <a href="pruefungen.html">
+                        PRÜFUNGSMODUL
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#">
+                ARCHIV
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================
+         HAUPTBEREICH
+         ===================================== -->
+
+    <main class="postfach-hauptbereich">
+
+        <div class="nexus-wasserzeichen"></div>
+
+
+        <!-- POSTFACHINHALT -->
+
+<section class="postfach-inhalt">
+
+    <h1>
+        POSTFACH
+    </h1>
+
+
+    <!-- =====================================
+         PASSWORTFENSTER
+         ===================================== -->
+
+    <div
+        id="passwort-fenster"
+        class="auftragsfenster">
+
+        <p class="fenster-titel">
+            ZUGRIFFSKONTROLLE
+        </p>
+
+        <p class="anweisung">
+            Der Zugriff auf das interne Postfach
+            ist passwortgeschützt.
+
+            Gebt das entsprechende Passwort ein,
+            um Zugang zu erhalten.
+        </p>
+
+
+        <div class="passwort-bereich">
+
+            <label for="postfach-passwort">
+                PASSWORT
+            </label>
+
+            <input
+                type="password"
+                id="postfach-passwort"
+                autocomplete="off">
+
+            <button
+                id="passwort-button"
+                class="nexus-button"
+                type="button">
+
+                BESTÄTIGEN
+
+            </button>
+
+            <p
+                id="passwort-fehler"
+                class="passwort-fehler">
+
+                Zugriff verweigert.
+                Passwort nicht erkannt.
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+     NACHRICHTEN
+     ===================================== -->
+
+<div id="nachrichten-bereich" hidden>
+
+    <!-- POSTFACHSTATUS -->
+
+    <div class="postfach-status">
+
+        <p class="zugriff-status">
+            ✓ ZUGRIFF GEWÄHRT
+        </p>
+
+        <p class="nachrichten-anzahl">
+            5 NACHRICHTEN
+        </p>
+
+    </div>
+
+
+    <!-- POSTFACHOBERFLÄCHE -->
+
+    <div class="postfach-oberflaeche">
+
+
+        <!-- LINKE SEITE – POSTEINGANG -->
+
+        <aside class="posteingang">
+
+            <div class="posteingang-titel">
+                POSTEINGANG
+            </div>
+
+            <button
+                type="button"
+                class="nachricht-button"
+                data-nachricht="1">
+
+                <span class="nachricht-symbol">✉</span>
+                NACHRICHT 01
+
+            </button>
+
+            <button
+                type="button"
+                class="nachricht-button"
+                data-nachricht="2">
+
+                <span class="nachricht-symbol">✉</span>
+                NACHRICHT 02
+
+            </button>
+
+            <button
+                type="button"
+                class="nachricht-button"
+                data-nachricht="3">
+
+                <span class="nachricht-symbol">✉</span>
+                NACHRICHT 03
+
+            </button>
+
+            <button
+                type="button"
+                class="nachricht-button"
+                data-nachricht="4">
+
+                <span class="nachricht-symbol">✉</span>
+                NACHRICHT 04
+
+            </button>
+
+            <button
+                type="button"
+                class="nachricht-button"
+                data-nachricht="5">
+
+                <span class="nachricht-symbol">✉</span>
+                NACHRICHT 05
+
+            </button>
+
+        </aside>
+
+
+        <!-- RECHTE SEITE – LESEFENSTER -->
+
+        <div class="lesefenster">
+
+
+            <!-- STARTANZEIGE -->
+
+            <div id="nachricht-start">
+
+                <div class="postfach-symbol">
+                    ✉
+                </div>
+
+                <p>
+                    Wählt eine Nachricht aus.
+                </p>
+
+            </div>
+
+
+            <!-- GEÖFFNETE NACHRICHT -->
+
+            <article id="nachricht-inhalt" hidden>
+
+                <h2 id="nachricht-titel"></h2>
+
+
+                <!-- NACHRICHTENKOPF -->
+
+                <div class="nachricht-kopf">
+
+                    <p>
+                        <span>ABSENDER:</span>
+                        <strong id="nachricht-absender"></strong>
+                    </p>
+
+                    <p>
+                        <span>DATUM:</span>
+                        <strong id="nachricht-datum"></strong>
+                    </p>
+
+                    <p>
+                        <span>BETREFF:</span>
+                        <strong id="nachricht-betreff"></strong>
+                    </p>
+
+                </div>
+
+
+                <!-- NACHRICHTENTEXT -->
+
+                <div id="nachricht-text"></div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+    </main>
+
+
+    <!-- =====================================
+         FOOTER
+         ===================================== -->
+
+    <footer class="netzwerk-footer">
+
+        <span>
+            N.E.X.U.S. INTERN
+        </span>
+
+        <span>
+            INTERNES POSTFACH
+        </span>
+
+    </footer>
+
+
+    <script src="script-postfach.js"></script>
+
+</body>
+
+</html>

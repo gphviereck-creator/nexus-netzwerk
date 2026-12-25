@@ -1,18 +1,35 @@
+
 /* =========================================
-   N.E.X.U.S. – INTERNES NETZWERK
+   N.E.X.U.S. – KRYPTOGRAPHIE
    ========================================= */
 
-.netzwerk-seite {
+* {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   EINHEITLICHER HINTERGRUND UND SCHRIFT
+   ========================================= */
+
+html {
+    min-height: 100%;
+    background-color: #020609;
+}
+
+body,
+.netzwerk-seite,
+.kryptographie-seite {
     min-height: 100vh;
     margin: 0;
 
-    background:
-        radial-gradient(
-            circle at center,
-            #0d1c29 0%,
-            #071019 50%,
-            #020609 100%
-        );
+    background: radial-gradient(
+        circle at center,
+        #0d1c29 0%,
+        #071019 50%,
+        #020609 100%
+    );
+
+    background-attachment: fixed;
 
     color: #d8e5ed;
 
@@ -20,6 +37,11 @@
 
     display: flex;
     flex-direction: column;
+}
+
+button,
+input {
+    font-family: inherit;
 }
 
 
@@ -150,13 +172,6 @@
 /* =========================================
    NAVIGATION
    ========================================= */
-.navigation .nav-aktiv {
-    color: #c7deea;
-
-    border-bottom-color: #5685a0;
-
-    background: rgba(70,120,150,0.06);
-}
 
 .navigation {
     display: flex;
@@ -195,8 +210,19 @@
     border-bottom-color: #5685a0;
 }
 
+
+.navigation .nav-aktiv {
+    color: #c7deea;
+
+    border-bottom-color: #5685a0;
+
+    background:
+        rgba(70, 120, 150, 0.06);
+}
+
+
 /* =========================================
-   DROPDOWN – AUS- UND WEITERBILDUNG
+   DROPDOWN
    ========================================= */
 
 .nav-dropdown {
@@ -212,7 +238,9 @@
     background: transparent;
 
     border: none;
-    border-bottom: 2px solid transparent;
+
+    border-bottom:
+        2px solid transparent;
 
     color: #8ca8b8;
 
@@ -245,8 +273,6 @@
 }
 
 
-/* Ausgeklapptes Menü */
-
 .nav-dropdown-inhalt {
     position: absolute;
 
@@ -263,8 +289,7 @@
     border: 1px solid #29485a;
 
     box-shadow:
-        0 8px 20px
-        rgba(0, 0, 0, 0.45);
+        0 8px 20px rgba(0, 0, 0, 0.45);
 
     z-index: 100;
 }
@@ -297,8 +322,6 @@
 }
 
 
-/* Menü öffnen */
-
 .nav-dropdown.offen .nav-dropdown-inhalt {
     display: block;
 }
@@ -310,12 +333,80 @@
     transform: rotate(180deg);
 }
 
+
 /* =========================================
    KRYPTOGRAPHIE
    ========================================= */
 
 .kryptographie-seite {
     min-height: 100vh;
+}
+
+
+/* =========================================
+   WASSERZEICHEN
+   ========================================= */
+
+.nexus-wasserzeichen {
+    position: fixed;
+
+    width: 700px;
+    height: 700px;
+
+    max-width: 100vw;
+
+    left: 50%;
+    top: 55%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background-image:
+        url("nexus-logo.png");
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-size: contain;
+
+    opacity: 0.07;
+
+    filter: grayscale(20%);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   N.E.X.U.S. EULE
+   ========================================= */
+
+.nexus-tier-ecke {
+    position: absolute;
+
+    top: 135px;
+    left: 25px;
+
+    z-index: 5;
+}
+
+
+.nexus-tier-ecke img {
+    width: 115px;
+    height: 115px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    opacity: 0.9;
+
+    filter: drop-shadow(
+        0 0 14px rgba(70, 130, 160, 0.3)
+    );
 }
 
 
@@ -337,6 +428,8 @@
     padding: 55px 190px 80px 40px;
 
     overflow: hidden;
+    
+    background: transparent;
 }
 
 
@@ -363,7 +456,7 @@
 .pruefungs-nummer {
     margin: 0 0 8px;
 
-    color: #557789;
+    color: #66889b;
 
     font-size: 9px;
 
@@ -378,14 +471,19 @@
 
     font-size: 32px;
 
+    font-weight: bold;
+
     letter-spacing: 7px;
+
+    text-shadow:
+        0 0 15px rgba(100, 160, 190, 0.18);
 }
 
 
 .pruefungs-beschreibung {
     margin: 0;
 
-    color: #718c9c;
+    color: #66889b;
 
     font-size: 11px;
 
@@ -401,21 +499,20 @@
     padding: 35px;
 
     background:
-        rgba(4, 13, 20, 0.82);
+        rgba(4, 13, 20, 0.78);
 
     border:
-        1px solid #31566d;
+        1px solid rgba(70, 110, 135, 0.55);
 
     box-shadow:
-        0 0 30px
-        rgba(0, 0, 0, 0.25);
+        0 0 25px rgba(0, 0, 0, 0.25);
 }
 
 
 .fenster-titel {
     margin: 0 0 30px;
 
-    color: #557789;
+    color: #66889b;
 
     font-size: 9px;
 
@@ -426,13 +523,13 @@
 .anweisung {
     margin: 0 0 35px;
 
-    color: #c6dce7;
+    color: #9eb7c5;
 
-    font-size: 20px;
+    font-size: 14px;
 
-    line-height: 1.6;
+    line-height: 1.8;
 
-    letter-spacing: 1px;
+    letter-spacing: 0;
 }
 
 
@@ -443,35 +540,46 @@
 .nexus-button {
     display: inline-block;
 
-    padding: 13px 25px;
+    padding: 13px 22px;
 
     background:
-        rgba(13, 35, 48, 0.9);
+        rgba(35, 65, 82, 0.35);
 
-    border:
-        1px solid #4d7890;
+    border: 1px solid #416b82;
 
-    color: #bcd6e3;
+    border-radius: 0;
+
+    color: #c4dce7;
 
     font-family: inherit;
 
     font-size: 10px;
 
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 
     text-decoration: none;
 
     cursor: pointer;
 
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 
 .nexus-button:hover {
     background:
-        rgba(24, 55, 72, 0.95);
+        rgba(70, 120, 150, 0.22);
 
-    border-color: #76a1b8;
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
+}
+
+
+.nexus-button:disabled {
+    opacity: 0.5;
+
+    cursor: default;
 }
 
 
@@ -497,11 +605,11 @@
 
 
 .passwort-anweisung {
-    color: #829daa;
+    color: #9eb7c5;
 
-    font-size: 12px;
+    font-size: 14px;
 
-    line-height: 1.6;
+    line-height: 1.8;
 }
 
 
@@ -510,7 +618,7 @@
 
     margin: 25px 0 8px;
 
-    color: #607f91;
+    color: #66889b;
 
     font-size: 9px;
 
@@ -523,24 +631,36 @@
 
     max-width: 400px;
 
-    padding: 13px;
+    padding: 13px 15px;
 
     margin: 0 10px 15px 0;
 
-    background: #061019;
+    background: #050e16;
 
     border: 1px solid #31566d;
+
+    border-radius: 0;
 
     color: #d3e6ef;
 
     font-family: inherit;
 
+    font-size: 14px;
+
     outline: none;
 }
 
 
+.passwort-bereich input::placeholder {
+    color: #536f80;
+}
+
+
 .passwort-bereich input:focus {
-    border-color: #6b98af;
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
 }
 
 
@@ -549,11 +669,11 @@
 
     margin-top: 15px;
 
-    color: #a76f6f;
+    color: #c98484;
 
-    font-size: 10px;
+    font-size: 12px;
 
-    letter-spacing: 2px;
+    letter-spacing: 1px;
 }
 
 
@@ -574,16 +694,18 @@
 
 
 .abschluss-bereich p {
-    color: #829daa;
+    color: #9eb7c5;
 
-    font-size: 12px;
+    font-size: 14px;
+
+    line-height: 1.8;
 }
 
 
 .abschluss-status {
     color: #7caf91 !important;
 
-    font-size: 11px !important;
+    font-size: 12px !important;
 
     font-weight: bold;
 
@@ -597,73 +719,59 @@
 
 
 /* =========================================
-   HINWEISLEISTE
+   HINWEISBUTTONS
    ========================================= */
 
-.hinweisleiste {
-    position: absolute;
+.hinweis-buttons {
+    position: fixed;
 
-    z-index: 5;
+    right: 30px;
+    top: 50%;
 
-    top: 60px;
-    right: 25px;
+    transform: translateY(-50%);
 
-    width: 145px;
+    display: flex;
 
-    padding: 18px;
+    flex-direction: column;
 
-    background:
-        rgba(3, 11, 17, 0.9);
+    gap: 15px;
 
-    border:
-        1px solid rgba(65, 105, 125, 0.55);
+    z-index: 100;
 }
 
 
-.hinweisleiste-titel {
-    margin: 0 0 15px;
+.hinweis-buttons button {
+    width: 45px;
+    height: 45px;
 
-    color: #607f91;
+    padding: 0;
 
-    font-size: 9px;
+    border-radius: 50%;
 
-    letter-spacing: 3px;
-
-    text-align: center;
-}
-
-
-.hinweis-button {
-    width: 100%;
-
-    margin: 5px 0;
-
-    padding: 12px 5px;
+    border: 1px solid #416b82;
 
     background:
-        rgba(10, 28, 39, 0.8);
+        rgba(4, 13, 20, 0.95);
 
-    border:
-        1px solid #31566d;
-
-    color: #8faab8;
+    color: #c4dce7;
 
     font-family: inherit;
 
-    font-size: 9px;
-
-    letter-spacing: 2px;
+    font-size: 16px;
 
     cursor: pointer;
 
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 
-.hinweis-button:hover {
-    color: #d0e4ed;
+.hinweis-buttons button:hover {
+    background: #183243;
 
-    border-color: #6590a6;
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 15px rgba(70, 130, 160, 0.3);
 }
 
 
@@ -671,82 +779,144 @@
    HINWEISFENSTER
    ========================================= */
 
-.hinweis-fenster {
+#hinweis-fenster {
     position: fixed;
 
-    z-index: 1000;
+    right: 90px;
+    top: 50%;
 
-    inset: 0;
+    transform: translateY(-50%);
 
-    display: none;
+    width: 280px;
 
-    justify-content: center;
-    align-items: center;
-
-    padding: 20px;
-
-    background:
-        rgba(0, 4, 7, 0.75);
-}
-
-
-.hinweis-dialog {
-    width: 100%;
-
-    max-width: 500px;
+    max-width: calc(100vw - 110px);
 
     padding: 25px;
 
-    background: #061019;
+    background: #08141e;
 
-    border: 1px solid #42677c;
+    border: 1px solid #416b82;
+
+    border-radius: 0;
+
+    color: #9eb7c5;
+
+    font-family: inherit;
+
+    font-size: 14px;
+
+    line-height: 1.8;
 
     box-shadow:
-        0 0 40px
-        rgba(0, 0, 0, 0.7);
+        0 0 25px rgba(0, 0, 0, 0.5);
+
+    z-index: 101;
 }
 
 
-.hinweis-dialog-kopf {
-    display: flex;
+#hinweis-fenster h2,
+#hinweis-fenster h3 {
+    color: #c4dce7;
 
-    justify-content: space-between;
-    align-items: center;
-
-    padding-bottom: 15px;
-
-    border-bottom:
-        1px solid rgba(70, 110, 135, 0.35);
-
-    color: #9bb9c7;
-
-    font-size: 10px;
+    font-size: 16px;
 
     letter-spacing: 3px;
 }
 
 
+#hinweis-fenster[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   HINWEIS SCHLIESSEN
+   ========================================= */
+
 #hinweis-schliessen {
-    background: none;
+    position: absolute;
+
+    top: 5px;
+    right: 10px;
+
+    width: auto;
+
+    padding: 5px;
+
+    background: transparent;
 
     border: none;
 
-    color: #809dab;
+    color: #9eb7c5;
 
-    font-size: 25px;
+    font-size: 24px;
 
     cursor: pointer;
 }
 
 
-#hinweis-text {
-    margin: 25px 0 5px;
+#hinweis-schliessen:hover {
+    color: #d3e6ef;
+}
 
-    color: #b4cbd6;
 
-    font-size: 14px;
+/* =========================================
+   FOOTER
+   ========================================= */
 
-    line-height: 1.7;
+.netzwerk-footer {
+    position: relative;
+
+    z-index: 10;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 14px 5%;
+
+    color: #3e5968;
+
+    background: #020609;
+
+    border-top: 1px solid #1e3542;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .navigation a,
+    .nav-dropdown-button {
+        padding: 14px 15px;
+
+        letter-spacing: 2px;
+    }
+
+    .krypto-hauptbereich {
+        padding: 55px 90px 70px 30px;
+    }
+
+    .hinweis-buttons {
+        right: 15px;
+    }
+
+    #hinweis-fenster {
+        right: 75px;
+    }
+
+    .nexus-tier-ecke img {
+        width: 85px;
+        height: 85px;
+    }
+
 }
 
 
@@ -756,57 +926,332 @@
 
 @media (max-width: 700px) {
 
+    .systemleiste-oben {
+        grid-template-columns: 1fr 1fr;
+
+        padding: 12px 15px;
+
+        gap: 12px;
+    }
+
+
+    .nexus-name {
+        grid-column: 1 / 3;
+        grid-row: 1;
+
+        font-size: 20px;
+
+        letter-spacing: 5px;
+    }
+
+
+    .systemstatus-kopf {
+        grid-column: 1;
+        grid-row: 2;
+
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+    }
+
+
+    .benutzer-info {
+        grid-column: 2;
+        grid-row: 2;
+
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+
+        text-align: right;
+    }
+
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+
+
+    .navigation a,
+    .nav-dropdown-button {
+        padding: 12px 10px;
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .nav-dropdown-inhalt {
+        left: 50%;
+
+        transform: translateX(-50%);
+    }
+
+
+    .nexus-tier-ecke {
+        position: relative;
+
+        top: auto;
+        left: auto;
+
+        margin: 15px 0 0 15px;
+
+        align-self: flex-start;
+    }
+
+
+    .nexus-tier-ecke img {
+        width: 65px;
+        height: 65px;
+    }
+
+
+    .nexus-wasserzeichen {
+        width: 500px;
+        height: 500px;
+    }
+
+
     .krypto-hauptbereich {
-        padding:
-            35px 15px 160px;
+        padding: 35px 60px 55px 15px;
     }
 
 
     .pruefungs-kopf h1 {
-        font-size: 24px;
+        font-size: 20px;
 
-        letter-spacing: 4px;
+        letter-spacing: 2px;
+
+        overflow-wrap: anywhere;
     }
 
 
     .auftragsfenster {
-        padding: 25px 20px;
+        padding: 20px 15px;
     }
 
 
-    .anweisung {
+    .anweisung,
+    .passwort-anweisung,
+    .abschluss-bereich p {
+        font-size: 13px;
+    }
+
+
+    .passwort-bereich input {
+        width: 100%;
+
+        margin-right: 0;
+
         font-size: 16px;
     }
 
 
-    .hinweisleiste {
-        position: relative;
+    .hinweis-buttons {
+        right: 10px;
 
-        top: auto;
-        right: auto;
-
-        width: 100%;
-
-        margin-top: 35px;
-
-        display: grid;
-
-        grid-template-columns:
-            repeat(3, 1fr);
-
-        gap: 7px;
+        gap: 10px;
     }
 
 
-    .hinweisleiste-titel {
-        grid-column: 1 / 4;
+    .hinweis-buttons button {
+        width: 36px;
+        height: 36px;
+
+        font-size: 13px;
     }
 
 
-    .hinweis-button {
-        margin: 0;
+    #hinweis-fenster {
+        right: 55px;
 
-        font-size: 7px;
+        max-width: calc(100vw - 70px);
+    }
+
+
+    .netzwerk-footer {
+        flex-direction: column;
+
+        gap: 6px;
+
+        text-align: center;
+    }
+
+}
+
+/* =========================================
+   ERWEITERTES HINWEISSYSTEM
+   ========================================= */
+
+
+/* Hinweisfenster */
+
+#hinweis-fenster {
+    width: 340px;
+
+    max-width: calc(100vw - 110px);
+
+    max-height: 85vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding: 25px;
+
+    background: #08141e;
+
+    border: 1px solid #416b82;
+
+    border-radius: 0;
+
+    color: #9eb7c5;
+
+    font-family: Arial, sans-serif;
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Überschrift */
+
+#hinweis-titel {
+    margin: 0 25px 20px 0;
+
+    color: #c4dce7;
+
+    font-size: 16px;
+
+    letter-spacing: 3px;
+}
+
+
+/* Hinweistexte */
+
+#hinweis-text {
+    margin: 0;
+
+    color: #9eb7c5;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+    overflow-y: auto;
+
+    min-height: 0;
+}
+
+
+/* =========================================
+   HINWEIS-NAVIGATION
+   ========================================= */
+
+.hinweis-navigation {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+
+/* Weiter- und Zurück-Button */
+
+.hinweis-navigation button {
+    padding: 10px 15px;
+
+    background:
+        rgba(35, 65, 82, 0.35);
+
+    border: 1px solid #416b82;
+
+    color: #c4dce7;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+.hinweis-navigation button:hover {
+    background:
+        rgba(70, 120, 150, 0.22);
+
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
+}
+
+
+/* Weiter-Button rechts ausrichten */
+
+#hinweis-weiter {
+    margin-left: auto;
+}
+
+
+/* Zurück-Button links ausrichten */
+
+#hinweis-zurueck {
+    margin-right: auto;
+}
+
+
+/* Ausgeblendete Elemente */
+
+#hinweis-fenster[hidden],
+#hinweis-weiter[hidden],
+#hinweis-zurueck[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   HANDY
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    #hinweis-fenster {
+        right: 55px;
+
+        width: 280px;
+
+        max-width: calc(100vw - 70px);
+
+        max-height: 80vh;
+
+        padding: 20px 15px;
+    }
+
+    #hinweis-text {
+        font-size: 13px;
+    }
+
+    #hinweis-titel {
+        font-size: 14px;
+    }
+
+    .hinweis-navigation button {
+        padding: 10px;
+
+        font-size: 9px;
 
         letter-spacing: 1px;
     }

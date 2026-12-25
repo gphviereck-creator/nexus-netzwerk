@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 
@@ -12,7 +13,6 @@
     <link rel="stylesheet" href="style-kryptographie.css">
 </head>
 
-
 <body class="kryptographie-seite">
 
     <!-- =====================================
@@ -22,8 +22,6 @@
     <header class="systemleiste">
 
         <div class="systemleiste-oben">
-
-            <!-- LINKS -->
 
             <div class="systemstatus-kopf">
 
@@ -41,15 +39,9 @@
 
             </div>
 
-
-            <!-- MITTE -->
-
             <div class="nexus-name">
                 N.E.X.U.S.
             </div>
-
-
-            <!-- RECHTS -->
 
             <div class="benutzer-info">
 
@@ -67,7 +59,6 @@
 
         </div>
 
-
         <!-- NAVIGATION -->
 
         <nav class="navigation">
@@ -79,7 +70,6 @@
             <a href="#">
                 NACHRICHTEN
             </a>
-
 
             <div class="nav-dropdown">
 
@@ -95,7 +85,6 @@
 
                 </button>
 
-
                 <div class="nav-dropdown-inhalt">
 
                     <a href="pruefungen.html">
@@ -105,7 +94,6 @@
                 </div>
 
             </div>
-
 
             <a href="#">
                 ARCHIV
@@ -123,6 +111,78 @@
     <main class="krypto-hauptbereich">
 
         <div class="nexus-wasserzeichen"></div>
+
+
+        <!-- HINWEISBUTTONS -->
+
+        <div class="hinweis-buttons">
+
+            <button type="button" id="hinweis-1">
+                1
+            </button>
+
+            <button type="button" id="hinweis-2">
+                2
+            </button>
+
+            <button type="button" id="hinweis-3">
+                3
+            </button>
+
+            <button type="button" id="hinweis-4">
+                4
+            </button>
+
+        </div>
+
+
+        <!-- HINWEISFENSTER -->
+
+        <div id="hinweis-fenster" hidden>
+
+            <button
+                type="button"
+                id="hinweis-schliessen"
+                aria-label="Hinweis schließen">
+
+                ×
+
+            </button>
+
+            <h3 id="hinweis-titel">
+                Hinweis
+            </h3>
+
+            <p id="hinweis-text"></p>
+
+
+            <!-- HINWEIS-NAVIGATION -->
+
+            <div class="hinweis-navigation">
+
+                <button
+                    type="button"
+                    id="hinweis-zurueck"
+                    class="nexus-button"
+                    hidden>
+
+                    ZURÜCK
+
+                </button>
+
+                <button
+                    type="button"
+                    id="hinweis-weiter"
+                    class="nexus-button"
+                    hidden>
+
+                    WEITER
+
+                </button>
+
+            </div>
+
+        </div>
 
 
         <!-- PRÜFUNGSINHALT -->
@@ -158,7 +218,6 @@
                     Öffnet den Umschlag mit dem Schlüsselsymbol.
                 </p>
 
-
                 <button
                     id="weiter-button"
                     class="nexus-button"
@@ -182,7 +241,6 @@
                         digital abzuschließen.
                     </p>
 
-
                     <label for="loesungswort">
                         LÖSUNGSWORT
                     </label>
@@ -190,9 +248,7 @@
                     <input
                         type="text"
                         id="loesungswort"
-                        autocomplete="off"
-                    >
-
+                        autocomplete="off">
 
                     <button
                         id="passwort-button"
@@ -202,7 +258,6 @@
                         BESTÄTIGEN
 
                     </button>
-
 
                     <p
                         id="passwort-fehler"
@@ -230,7 +285,6 @@
                         aktualisiert.
                     </p>
 
-
                     <a
                         href="pruefungen.html"
                         class="nexus-button zur-uebersicht">
@@ -245,85 +299,7 @@
 
         </section>
 
-
-        <!-- =====================================
-             HINWEISE RECHTS
-             ===================================== -->
-
-        <aside class="hinweisleiste">
-
-            <p class="hinweisleiste-titel">
-                HINWEISE
-            </p>
-
-
-            <button
-                class="hinweis-button"
-                data-hinweis="1"
-                type="button">
-
-                HINWEIS 01
-
-            </button>
-
-
-            <button
-                class="hinweis-button"
-                data-hinweis="2"
-                type="button">
-
-                HINWEIS 02
-
-            </button>
-
-
-            <button
-                class="hinweis-button"
-                data-hinweis="3"
-                type="button">
-
-                HINWEIS 03
-
-            </button>
-
-        </aside>
-
     </main>
-
-
-    <!-- =====================================
-         HINWEISFENSTER
-         ===================================== -->
-
-    <div
-        id="hinweis-fenster"
-        class="hinweis-fenster">
-
-        <div class="hinweis-dialog">
-
-            <div class="hinweis-dialog-kopf">
-
-                <span id="hinweis-titel">
-                    HINWEIS
-                </span>
-
-                <button
-                    id="hinweis-schliessen"
-                    type="button">
-
-                    ×
-
-                </button>
-
-            </div>
-
-
-            <p id="hinweis-text">
-            </p>
-
-        </div>
-
-    </div>
 
 
     <!-- FOOTER -->
@@ -339,7 +315,6 @@
         </span>
 
     </footer>
-
 
     <script src="script-kryptographie.js"></script>
 

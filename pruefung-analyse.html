@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>N.E.X.U.S. – Analyseprüfung</title>
+
+    <link rel="stylesheet" href="style-analyse.css">
+</head>
+
+<body class="netzwerk-seite analyse-seite">
+
+    <!-- SYSTEMKOPF -->
+
+    <header class="systemleiste">
+
+        <div class="systemleiste-oben">
+
+            <div class="systemstatus-kopf">
+
+                <div>
+                    <span class="status-punkt"></span>
+                    NETZWERK: <strong>ONLINE</strong>
+                </div>
+
+                <div>
+                    <span class="status-punkt"></span>
+                    VERBINDUNG: <strong>GESICHERT</strong>
+                </div>
+
+            </div>
+
+            <div class="nexus-name">
+                N.E.X.U.S.
+            </div>
+
+            <div class="benutzer-info">
+
+                <span>
+                    RANG: <strong>NOVIZE</strong>
+                </span>
+
+                <span>
+                    BENUTZER:
+                    <strong>TEAM GEISTERFÜCHSE</strong>
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <nav class="navigation">
+
+            <a href="netzwerk.html">START</a>
+
+            <a href="postfach.html">NACHRICHTEN</a>
+
+            <div class="nav-dropdown">
+
+                <button class="nav-dropdown-button nav-aktiv"
+                        type="button">
+
+                    AUS- UND WEITERBILDUNG
+
+                    <span class="dropdown-pfeil">▼</span>
+
+                </button>
+
+                <div class="nav-dropdown-inhalt">
+
+                    <a href="pruefungen.html">
+                        PRÜFUNGSMODUL
+                    </a>
+
+                </div>
+
+            </div>
+
+            <a href="#">ARCHIV</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HAUPTBEREICH -->
+
+    <main class="cyber-hauptbereich">
+
+        <div class="nexus-wasserzeichen"></div>
+
+
+        <!-- HINWEISBUTTONS -->
+
+        <div class="hinweis-buttons">
+
+            <button type="button" id="hinweis-1">1</button>
+            <button type="button" id="hinweis-2">2</button>
+            <button type="button" id="hinweis-3">3</button>
+
+        </div>
+
+
+        <!-- HINWEISFENSTER -->
+
+        <div id="hinweis-fenster" hidden>
+
+            <button type="button"
+                    id="hinweis-schliessen"
+                    aria-label="Hinweis schließen">
+                ×
+            </button>
+
+            <h3 id="hinweis-titel">Hinweis</h3>
+
+            <p id="hinweis-text"></p>
+
+            <div class="hinweis-navigation">
+
+                <button type="button"
+                        id="hinweis-zurueck"
+                        class="nexus-button"
+                        hidden>
+                    ZURÜCK
+                </button>
+
+                <button type="button"
+                        id="hinweis-weiter"
+                        class="nexus-button"
+                        hidden>
+                    WEITER
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRÜFUNGSINHALT -->
+
+        <section class="cyber-inhalt">
+
+            <div class="pruefungs-kopf">
+
+                <p class="pruefungs-nummer">
+                    Disziplin 5
+                </p>
+
+                <h1>Analyseprüfung</h1>
+
+                <p class="pruefungs-beschreibung">
+
+                    Informationen verknüpfen.
+                    Zusammenhänge erkennen.
+                    Gefahren richtig einschätzen.
+
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 AUFGABE 1 – BILDERRÄTSEL
+                 ================================= -->
+
+            <section class="analyse-box" id="aufgabe-1">
+
+                <p class="analyse-kennung">
+                    AUFGABE 01
+                </p>
+
+                <h2>Zusammenhänge erkennen</h2>
+
+                <p>
+                    Vier Bilder. Ein gemeinsamer Begriff.
+                    Ermittelt das gesuchte Lösungswort,
+                    um Zugang zum Einsatzmaterial zu erhalten.
+                </p>
+
+                <div class="bilderraetsel">
+
+                    <img src="bilder/analyse-raetsel-1.jpg"
+                         alt="Rätselbild 1">
+
+                    <img src="bilder/analyse-raetsel-2.jpg"
+                         alt="Rätselbild 2">
+
+                    <img src="bilder/analyse-raetsel-3.jpg"
+                         alt="Rätselbild 3">
+
+                    <img src="bilder/analyse-raetsel-4.jpg"
+                         alt="Rätselbild 4">
+
+                </div>
+
+                <div class="analyse-eingabe">
+
+                    <input type="text"
+                           id="loesungswort"
+                           placeholder="Lösungswort"
+                           autocomplete="off">
+
+                    <button type="button"
+                            class="nexus-button"
+                            id="wort-pruefen">
+                        ÜBERPRÜFEN
+                    </button>
+
+                </div>
+
+                <p class="analyse-fehler"
+                   id="wort-fehler"
+                   hidden>
+
+                    Lösungswort nicht korrekt.
+                    Überprüft eure Beobachtungen.
+
+                </p>
+
+            </section>
+
+
+            <!-- UMSCHLAGFREIGABE -->
+
+            <section class="analyse-box"
+                     id="umschlag-freigabe"
+                     hidden>
+
+                <p class="analyse-kennung">
+                    ZUGRIFF GEWÄHRT
+                </p>
+
+                <h2>Einsatzmaterial freigegeben</h2>
+
+                <img class="ghost-symbol"
+                     src="bilder/ghost-symbol.png"
+                     alt="Kennzeichen von Wächter Ghost">
+
+                <p>
+                    Öffnet den Umschlag mit diesem Kennzeichen.
+                </p>
+
+                <p>
+                    Lest die Nachricht von Wächter Ghost
+                    sowie den beigefügten Einsatzbericht.
+                    Prüft sämtliche enthaltenen Beweismittel.
+                </p>
+
+                <button type="button"
+                        class="nexus-button"
+                        id="weiter-beweise">
+
+                    DIGITALE BEWEISMITTEL ABRUFEN
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 AUFGABE 2 – BEWEISMATERIAL
+                 ================================= -->
+
+            <section class="analyse-box"
+                     id="aufgabe-2"
+                     hidden>
+
+                <p class="analyse-kennung">
+                    AUFGABE 02
+                </p>
+
+                <h2>Auswertung des Einsatzmaterials</h2>
+
+                <div class="einsatzdaten">
+
+                    <p>
+                        <strong>Sicherheitsstufe:</strong> 1
+                    </p>
+
+                    <p>
+                        <strong>Einsatznummer:</strong>
+                        AN-PR-RE-3595
+                    </p>
+
+                    <p>
+                        <strong>Einsatzzeitraum:</strong>
+                        30.09.–07.10.2026
+                    </p>
+
+                    <p>
+                        <strong>Einsatzort:</strong>
+                        Forschungszentrum ORION
+                    </p>
+
+                    <p>
+                        <strong>Einsatzleitung:</strong>
+                        Wächter Ghost
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        Analyse erforderlich
+                    </p>
+
+                </div>
+
+                <p>
+                    Ergänzend zu den physischen Beweismitteln
+                    stehen euch folgende Informationen zur Verfügung.
+                    Berücksichtigt die Herkunft, den Zeitpunkt
+                    und die Glaubwürdigkeit aller Informationen.
+                </p>
+
+
+                <!-- BEOBACHTUNGSPROTOKOLLE -->
+
+                <details class="beweis-archiv">
+
+                    <summary>
+                        01 – Beobachtungsprotokolle
+                    </summary>
+
+                    <div class="archiv-inhalt">
+
+                        <h3>Beobachtungsprotokoll</h3>
+
+                        <p>
+                            Einsatzreferenz: AN-PR-RE-3595
+                        </p>
+
+                        <div class="tabellen-container">
+
+                            <table class="analyse-tabelle">
+
+                                <thead>
+                                    <tr>
+                                        <th>Datum</th>
+                                        <th>Bereich</th>
+                                        <th>Beobachtung</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>30.09.2026</td>
+                                        <td>Warenannahme</td>
+                                        <td>
+                                            Angekündigte Lieferung
+                                            von Ersatzteilen eingetroffen.
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>01.10.2026</td>
+                                        <td>Lagerraum</td>
+                                        <td>
+                                            Gelieferte Ersatzteile
+                                            ordnungsgemäß eingelagert.
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>02.10.2026</td>
+                                        <td>Lüftungsanlage</td>
+                                        <td>
+                                            Planmäßige Wartungsarbeiten.
+                                            Funktionsprüfung erfolgreich.
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>03.10.2026</td>
+                                        <td>Forschungsbereich</td>
+                                        <td>
+                                            Ungeklärte Abweichung
+                                            im Besucherregister.
+                                            Überprüfung ausstehend.
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>04.10.2026</td>
+                                        <td>Serverraum</td>
+                                        <td>
+                                            Unstimmigkeiten zwischen
+                                            registrierten Zugängen
+                                            und Systemmeldungen.
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>06.10.2026</td>
+                                        <td>Technikraum</td>
+                                        <td>
+                                            Wiederholte Störungsmeldungen.
+                                            Sicherheitsüberprüfung erforderlich.
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>07.10.2026</td>
+                                        <td>Technikraum</td>
+                                        <td>
+                                            Störungsstatus weiterhin aktiv.
+                                            Keine bestätigte Entwarnung.
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <!-- REGISTRIERTE ZUGRIFFE -->
+
+                <details class="beweis-archiv">
+
+                    <summary>
+                        02 – Registrierte Zugriffe
+                    </summary>
+
+                    <div class="archiv-inhalt">
+
+                        <h3>Zugriffsprotokoll</h3>
+
+                        <div class="tabellen-container">
+
+                            <table class="analyse-tabelle">
+
+                                <thead>
+
+                                    <tr>
+                                        <th>Datum</th>
+                                        <th>Bereich</th>
+                                        <th>Registrierung</th>
+                                        <th>Status</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+                                        <td>30.09.2026</td>
+                                        <td>Warenannahme</td>
+                                        <td>Lieferdienst</td>
+                                        <td>Bestätigt</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>01.10.2026</td>
+                                        <td>Lagerraum</td>
+                                        <td>Logistikpersonal</td>
+                                        <td>Bestätigt</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>02.10.2026</td>
+                                        <td>Lüftungsanlage</td>
+                                        <td>Wartungspersonal</td>
+                                        <td>Bestätigt</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>03.10.2026</td>
+                                        <td>Forschungsbereich</td>
+                                        <td>Besucherregistrierung</td>
+                                        <td>Ungeklärt</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>04.10.2026</td>
+                                        <td>Serverraum</td>
+                                        <td>PHANTOM</td>
+                                        <td>Überprüfung erforderlich</td>
+                                    </tr>
+
+                                    <tr>
+                                        <td>06.10.2026</td>
+                                        <td>Technikraum</td>
+                                        <td>Systemmeldung</td>
+                                        <td>Störung aktiv</td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <!-- ÜBERWACHUNGSVIDEO -->
+
+                <details class="beweis-archiv">
+
+                    <summary>
+                        03 – Überwachungsaufzeichnung
+                    </summary>
+
+                    <div class="archiv-inhalt">
+
+                        <p>
+                            Archivierte Aufzeichnung –
+                            Forschungszentrum ORION
+                        </p>
+
+                        <video class="analyse-video"
+                               controls
+                               preload="metadata">
+
+                            <source
+                                src="videos/analyse-ueberwachung.mp4"
+                                type="video/mp4">
+
+                            Dein Browser unterstützt
+                            dieses Videoformat nicht.
+
+                        </video>
+
+                    </div>
+
+                </details>
+
+
+                <!-- MESSWERTE -->
+
+                <details class="beweis-archiv">
+
+                    <summary>
+                        04 – Registrierte Messwerte
+                    </summary>
+
+                    <div class="archiv-inhalt">
+
+                        <p>
+                            Archivierte Messwertaufzeichnungen.
+                            Prüft die Aufnahmen auf Abweichungen
+                            und mögliche Widersprüche.
+                        </p>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 01</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/Ghost_Analyse_2026-12-24_WA0012.mp3">
+                            </audio>
+
+                        </div>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 02</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/Ghost_Analyse_2026-12-24_WA0013.mp3">
+                            </audio>
+
+                        </div>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 03</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/Ghost_Analyse_2026-12-24_WA0014.mp3">
+                            </audio>
+
+                        </div>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 04</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/Ghost_Analyse_2026-12-24_WA0015.mp3">
+                            </audio>
+
+                        </div>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 05</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/analyse-messwert-05.mp3">
+                            </audio>
+
+                        </div>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 06</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/Ghost_Analyse_2026-12-24_WA0018.mp3">
+                            </audio>
+
+                        </div>
+
+                        <div class="messwert">
+
+                            <h4>Messwertprotokoll 07</h4>
+
+                            <audio controls preload="none"
+                                   src="audio/Ghost_Analyse_2026-12-24_WA0019.mp3">
+                            </audio>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+
+                <button type="button"
+                        class="nexus-button"
+                        id="weiter-gefahren">
+
+                    GEFAHRENEINSCHÄTZUNG ABGEBEN
+
+                </button>
+
+            </section>
+
+
+            <!-- =================================
+                 AUFGABE 3 – GEFAHRENEINSCHÄTZUNG
+                 ================================= -->
+
+            <section class="analyse-box"
+                     id="aufgabe-3"
+                     hidden>
+
+                <p class="analyse-kennung">
+                    AUFGABE 03
+                </p>
+
+                <h2>Gefahreneinschätzung</h2>
+
+                <p>
+                    Ordnet jedem Bereich die entsprechende
+                    Gefahrenstufe zu.
+                </p>
+
+                <p>
+                    Drei Bereiche sind ungefährdet.
+                    Die übrigen drei Bereiche müssen
+                    entsprechend ihrer Gefährlichkeit
+                    eingestuft werden.
+                </p>
+
+                <div class="gefahren-legende">
+
+                    <span class="stufe-keine">
+                        Keine Gefahr
+                    </span>
+
+                    <span class="stufe-gering">
+                        Geringe Gefahr
+                    </span>
+
+                    <span class="stufe-mittel">
+                        Mittlere Gefahr
+                    </span>
+
+                    <span class="stufe-hoch">
+                        Hohe Gefahr
+                    </span>
+
+                </div>
+
+
+                <!-- FORSCHUNGSBEREICH -->
+
+                <div class="gefahren-bereich">
+
+                    <div>
+
+                        <span class="bereich-kennung">
+                            KENNZIFFER 4
+                        </span>
+
+                        <h3>Forschungsbereich</h3>
+
+                    </div>
+
+                    <select id="gefahr-forschung"
+                            aria-label="Gefahrenstufe Forschungsbereich">
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="keine">Keine Gefahr</option>
+                        <option value="gering">Geringe Gefahr</option>
+                        <option value="mittel">Mittlere Gefahr</option>
+                        <option value="hoch">Hohe Gefahr</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SERVERRAUM -->
+
+                <div class="gefahren-bereich">
+
+                    <div>
+
+                        <span class="bereich-kennung">
+                            KENNZIFFER 7
+                        </span>
+
+                        <h3>Serverraum</h3>
+
+                    </div>
+
+                    <select id="gefahr-server"
+                            aria-label="Gefahrenstufe Serverraum">
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="keine">Keine Gefahr</option>
+                        <option value="gering">Geringe Gefahr</option>
+                        <option value="mittel">Mittlere Gefahr</option>
+                        <option value="hoch">Hohe Gefahr</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- WARENANNAHME -->
+
+                <div class="gefahren-bereich">
+
+                    <div>
+
+                        <span class="bereich-kennung">
+                            KENNZIFFER 2
+                        </span>
+
+                        <h3>Warenannahme</h3>
+
+                    </div>
+
+                    <select id="gefahr-waren"
+                            aria-label="Gefahrenstufe Warenannahme">
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="keine">Keine Gefahr</option>
+                        <option value="gering">Geringe Gefahr</option>
+                        <option value="mittel">Mittlere Gefahr</option>
+                        <option value="hoch">Hohe Gefahr</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TECHNIKRAUM -->
+
+                <div class="gefahren-bereich">
+
+                    <div>
+
+                        <span class="bereich-kennung">
+                            KENNZIFFER 9
+                        </span>
+
+                        <h3>Technikraum</h3>
+
+                    </div>
+
+                    <select id="gefahr-technik"
+                            aria-label="Gefahrenstufe Technikraum">
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="keine">Keine Gefahr</option>
+                        <option value="gering">Geringe Gefahr</option>
+                        <option value="mittel">Mittlere Gefahr</option>
+                        <option value="hoch">Hohe Gefahr</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LAGERRAUM -->
+
+                <div class="gefahren-bereich">
+
+                    <div>
+
+                        <span class="bereich-kennung">
+                            KENNZIFFER 5
+                        </span>
+
+                        <h3>Lagerraum</h3>
+
+                    </div>
+
+                    <select id="gefahr-lager"
+                            aria-label="Gefahrenstufe Lagerraum">
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="keine">Keine Gefahr</option>
+                        <option value="gering">Geringe Gefahr</option>
+                        <option value="mittel">Mittlere Gefahr</option>
+                        <option value="hoch">Hohe Gefahr</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LÜFTUNGSANLAGE -->
+
+                <div class="gefahren-bereich">
+
+                    <div>
+
+                        <span class="bereich-kennung">
+                            KENNZIFFER 1
+                        </span>
+
+                        <h3>Lüftungsanlage</h3>
+
+                    </div>
+
+                    <select id="gefahr-lueftung"
+                            aria-label="Gefahrenstufe Lüftungsanlage">
+
+                        <option value="">Bitte auswählen</option>
+                        <option value="keine">Keine Gefahr</option>
+                        <option value="gering">Geringe Gefahr</option>
+                        <option value="mittel">Mittlere Gefahr</option>
+                        <option value="hoch">Hohe Gefahr</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="button"
+                        class="nexus-button"
+                        id="gefahren-pruefen">
+
+                    EINSCHÄTZUNG ÜBERMITTELN
+
+                </button>
+
+                <p class="analyse-fehler"
+                   id="gefahren-fehler"
+                   role="alert"
+                   hidden>
+                </p>
+
+            </section>
+
+
+            <!-- =================================
+                 PRÜFUNGSABSCHLUSS
+                 ================================= -->
+
+            <section class="analyse-box analyse-abschluss"
+                     id="pruefungsabschluss"
+                     hidden>
+
+                <p class="analyse-kennung">
+                    ANALYSE ABGESCHLOSSEN
+                </p>
+
+                <h2>Gefahreneinschätzung bestätigt</h2>
+
+                <p>
+                    Eure Auswertung wurde überprüft
+                    und erfolgreich bestätigt.
+                </p>
+
+                <p>
+                    Die Kennziffern der gefährdeten Bereiche
+                    ergeben in absteigender Gefahrenreihenfolge
+                    den Code für das Zahlenschloss.
+                </p>
+
+                <div class="code-beschriftung">
+                    FREIGABECODE
+                </div>
+
+                <div class="analyse-code"
+                     id="schlosscode">
+                </div>
+
+                <h3>Prüfung 05 bestanden</h3>
+
+                <p>
+                    Ihr habt bewiesen, dass ihr Informationen
+                    kritisch hinterfragen, Zusammenhänge erkennen
+                    und Gefahren angemessen einschätzen könnt.
+                </p>
+
+                <p class="ghost-abschluss">
+
+                    Keine Vermutung.<br>
+                    Tatsachen.<br><br>
+
+                    Ghost
+
+                </p>
+
+                <a href="pruefungen.html"
+                   class="nexus-button">
+
+                    ZUR PRÜFUNGSÜBERSICHT
+
+                </a>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="netzwerk-footer">
+
+        <span>N.E.X.U.S. INTERN</span>
+
+        <span>PRÜFUNG 05 · ANALYSE</span>
+
+    </footer>
+
+    <script src="script-analyse.js"></script>
+
+</body>
+
+</html>

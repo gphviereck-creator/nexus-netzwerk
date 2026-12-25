@@ -1,18 +1,31 @@
+
 /* =========================================
-   N.E.X.U.S. – INTERNES NETZWERK
+   N.E.X.U.S. – PRÜFUNGSMODUL
    ========================================= */
 
-.netzwerk-seite {
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background-color: #020609;
+}
+
+body,
+.netzwerk-seite,
+.pruefungen-seite {
     min-height: 100vh;
     margin: 0;
 
-    background:
-        radial-gradient(
-            circle at center,
-            #0d1c29 0%,
-            #071019 50%,
-            #020609 100%
-        );
+    background: radial-gradient(
+        circle at center,
+        #0d1c29 0%,
+        #071019 50%,
+        #020609 100%
+    );
+
+    background-attachment: fixed;
 
     color: #d8e5ed;
 
@@ -20,6 +33,11 @@
 
     display: flex;
     flex-direction: column;
+}
+
+button,
+input {
+    font-family: inherit;
 }
 
 
@@ -150,13 +168,6 @@
 /* =========================================
    NAVIGATION
    ========================================= */
-.navigation .nav-aktiv {
-    color: #c7deea;
-
-    border-bottom-color: #5685a0;
-
-    background: rgba(70,120,150,0.06);
-}
 
 .navigation {
     display: flex;
@@ -195,8 +206,9 @@
     border-bottom-color: #5685a0;
 }
 
+
 /* =========================================
-   DROPDOWN – AUS- UND WEITERBILDUNG
+   DROPDOWN
    ========================================= */
 
 .nav-dropdown {
@@ -212,7 +224,9 @@
     background: transparent;
 
     border: none;
-    border-bottom: 2px solid transparent;
+
+    border-bottom:
+        2px solid transparent;
 
     color: #8ca8b8;
 
@@ -225,6 +239,16 @@
     cursor: pointer;
 
     transition: 0.25s;
+}
+
+
+.navigation .nav-aktiv {
+    color: #c7deea;
+
+    border-bottom-color: #5685a0;
+
+    background:
+        rgba(70, 120, 150, 0.06);
 }
 
 
@@ -245,8 +269,6 @@
 }
 
 
-/* Ausgeklapptes Menü */
-
 .nav-dropdown-inhalt {
     position: absolute;
 
@@ -263,8 +285,7 @@
     border: 1px solid #29485a;
 
     box-shadow:
-        0 8px 20px
-        rgba(0, 0, 0, 0.45);
+        0 8px 20px rgba(0, 0, 0, 0.45);
 
     z-index: 100;
 }
@@ -297,8 +318,6 @@
 }
 
 
-/* Menü öffnen */
-
 .nav-dropdown.offen .nav-dropdown-inhalt {
     display: block;
 }
@@ -310,8 +329,46 @@
     transform: rotate(180deg);
 }
 
+
 /* =========================================
-   PRÜFUNGSMODUL
+   HINTERGRUNDLOGO
+   ========================================= */
+
+.nexus-wasserzeichen {
+    position: fixed;
+
+    width: 700px;
+    height: 700px;
+
+    max-width: 100vw;
+
+    left: 50%;
+    top: 55%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background-image:
+        url("nexus-logo.png");
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    background-size: contain;
+
+    opacity: 0.07;
+
+    filter: grayscale(20%);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   HAUPTBEREICH
    ========================================= */
 
 .pruefungen-hauptbereich {
@@ -321,7 +378,9 @@
 
     width: 100%;
 
-    padding: 55px 20px 80px;
+    padding: 55px 25px 40px;
+
+    background: transparent;
 
     overflow: hidden;
 }
@@ -332,7 +391,7 @@
 
     z-index: 2;
 
-    width: 90%;
+    width: 100%;
 
     max-width: 900px;
 
@@ -345,14 +404,14 @@
    ========================================= */
 
 .pruefungsmodul-kopf {
-    margin-bottom: 40px;
+    margin-bottom: 35px;
 }
 
 
 .bereich-bezeichnung {
     margin: 0 0 8px;
 
-    color: #557789;
+    color: #66889b;
 
     font-size: 9px;
 
@@ -361,18 +420,25 @@
 
 
 .pruefungsmodul-kopf h1 {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
 
     color: #d3e6ef;
 
-    font-size: 30px;
+    font-size: 32px;
+
+    font-weight: bold;
 
     letter-spacing: 7px;
+
+    text-shadow:
+        0 0 15px rgba(100, 160, 190, 0.18);
 }
 
 
 .pruefungsmodul-kopf > p:last-child {
-    color: #718c9c;
+    margin: 0;
+
+    color: #9eb7c5;
 
     font-size: 11px;
 
@@ -381,31 +447,29 @@
 
 
 /* =========================================
-   EINZELNE PRÜFUNG
+   EINZELNE PRÜFUNGSFENSTER
    ========================================= */
 
 .pruefung {
+    position: relative;
+
     min-height: 100px;
 
     margin-bottom: 14px;
 
-    padding: 15px 22px;
+    padding: 18px 25px;
 
     display: grid;
 
     grid-template-columns:
-        55px 70px 1fr auto;
+        45px 65px minmax(0, 1fr) auto;
 
     align-items: center;
 
-    gap: 18px;
+    gap: 20px;
 
     background:
-        linear-gradient(
-            90deg,
-            rgba(8, 22, 31, 0.94),
-            rgba(3, 11, 17, 0.92)
-        );
+        rgba(4, 13, 20, 0.78);
 
     border: 1px solid #31566d;
 
@@ -413,97 +477,155 @@
 
     text-decoration: none;
 
+    box-shadow:
+        0 0 20px rgba(0, 0, 0, 0.15);
+
     transition: 0.25s;
 }
 
 
-/* Anklickbare Prüfung */
+/* =========================================
+   VERFÜGBARE PRÜFUNGEN
+   ========================================= */
 
-a.pruefung:hover {
-    transform: translateX(5px);
+.pruefung:not(.gesperrt):not(.abgeschlossen) {
+    background:
+        rgba(13, 35, 48, 0.65);
 
-    border-color: #6b9ab3;
+    border-color: #5685a0;
+
+    cursor: pointer;
+}
+
+
+/* Hover für alle freigeschalteten Prüfungen */
+
+.pruefung:not(.gesperrt):hover {
+    transform: translateX(4px);
 
     background:
-        linear-gradient(
-            90deg,
-            rgba(12, 32, 44, 0.97),
-            rgba(4, 14, 21, 0.95)
-        );
+        rgba(24, 55, 72, 0.65);
+
+    border-color: #7ba7bf;
 
     box-shadow:
-        0 0 18px
-        rgba(60, 120, 150, 0.12);
+        0 0 20px rgba(70, 130, 160, 0.18);
+
+    cursor: pointer;
 }
 
 
 /* =========================================
-   NUMMER
+   PRÜFUNGSNUMMER
    ========================================= */
 
 .pruefung-nummer {
-    color: #527487;
+    color: #66889b;
 
-    font-size: 18px;
+    font-size: 20px;
 
     letter-spacing: 2px;
+
+    font-weight: normal;
 }
 
 
 /* =========================================
-   SYMBOL
+   PRÜFUNGSSYMBOLE
    ========================================= */
 
 .pruefung-symbol {
-    width: 55px;
-    height: 55px;
+    width: 60px;
+    height: 60px;
 
     object-fit: contain;
 
     border-radius: 50%;
+
+    filter: drop-shadow(
+        0 0 8px rgba(70, 130, 160, 0.2)
+    );
 }
 
 
 /* =========================================
-   INFORMATIONEN
+   PRÜFUNGSINFORMATIONEN
    ========================================= */
 
+.pruefung-info {
+    min-width: 0;
+}
+
+
 .pruefung-info h2 {
-    margin: 0 0 7px;
+    margin: 0 0 8px;
 
-    color: #bad5e2;
+    color: #d3e6ef;
 
-    font-size: 15px;
+    font-size: 16px;
+
+    font-weight: bold;
 
     letter-spacing: 3px;
+
+    overflow-wrap: anywhere;
 }
 
 
 .pruefung-info p {
     margin: 0;
 
-    color: #607e8f;
+    color: #9eb7c5;
 
-    font-size: 11px;
+    font-size: 12px;
 
-    letter-spacing: 1px;
+    line-height: 1.6;
+
+    letter-spacing: 0.5px;
 }
 
 
 /* =========================================
-   STATUS
+   PRÜFUNGSSTATUS
    ========================================= */
 
 .pruefung-status {
-    min-width: 100px;
+    min-width: 115px;
 
-    color: #76a78c;
+    color: #7caf91;
 
     font-size: 9px;
+
+    font-weight: bold;
 
     letter-spacing: 2px;
 
     text-align: right;
+
+    white-space: nowrap;
+}
+
+
+/* Statuspunkt */
+
+.pruefung-status::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 6px;
+    height: 6px;
+
+    margin-right: 8px;
+
+    background: currentColor;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 7px currentColor;
+
+    vertical-align: middle;
 }
 
 
@@ -512,32 +634,221 @@ a.pruefung:hover {
    ========================================= */
 
 .pruefung.gesperrt {
-    opacity: 0.42;
+    background:
+        rgba(4, 13, 20, 0.55);
 
-    border-color:
-        rgba(60, 85, 100, 0.45);
+    border-color: #243c4a;
+
+    box-shadow: none;
 
     cursor: default;
 }
 
 
+.pruefung.gesperrt .pruefung-nummer {
+    color: #536c7b;
+}
+
+
+.pruefung.gesperrt .pruefung-symbol {
+    opacity: 0.45;
+
+    filter: grayscale(65%);
+}
+
+
+.pruefung.gesperrt .pruefung-info h2 {
+    color: #78909e;
+}
+
+
+.pruefung.gesperrt .pruefung-info p {
+    color: #607888;
+}
+
+
 .pruefung.gesperrt .pruefung-status {
-    color: #69747a;
+    color: #607888;
+}
+
+
+.pruefung.gesperrt .pruefung-status::before {
+    box-shadow: none;
 }
 
 
 /* =========================================
-   ABGESCHLOSSENE PRÜFUNG
+   ABGESCHLOSSENE PRÜFUNGEN
    ========================================= */
 
 .pruefung.abgeschlossen {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(18, 45, 37, 0.55),
+            rgba(4, 13, 20, 0.78)
+        );
+
     border-color:
-        rgba(80, 130, 105, 0.65);
+        rgba(80, 130, 105, 0.8);
+
+    cursor: pointer;
+}
+
+
+.pruefung.abgeschlossen .pruefung-nummer {
+    color: #7caf91;
 }
 
 
 .pruefung.abgeschlossen .pruefung-status {
     color: #7caf91;
+}
+
+
+.pruefung.abgeschlossen .pruefung-status::before {
+    content: "✓";
+
+    width: auto;
+    height: auto;
+
+    background: transparent;
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    font-size: 13px;
+}
+
+
+.pruefung.abgeschlossen:hover {
+    background:
+        rgba(24, 55, 45, 0.65);
+
+    border-color: #7caf91;
+
+    box-shadow:
+        0 0 20px rgba(80, 130, 105, 0.18);
+}
+
+
+/* =========================================
+   PRÜFUNGSMODUL ZURÜCKSETZEN
+   ========================================= */
+
+.reset-bereich {
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 15px 20px 35px;
+
+    margin: 0;
+}
+
+
+/* Reset oberhalb des Footers anzeigen */
+
+.pruefungen-seite > .reset-bereich {
+    order: 1;
+}
+
+
+.pruefungen-seite > .netzwerk-footer {
+    order: 2;
+}
+
+
+#reset-pruefungen {
+    padding: 12px 20px;
+
+    background:
+        rgba(35, 65, 82, 0.15);
+
+    border: 1px solid #416b82;
+
+    border-radius: 0;
+
+    color: #9eb7c5;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+#reset-pruefungen:hover {
+    background:
+        rgba(70, 120, 150, 0.15);
+
+    border-color: #7ba7bf;
+
+    color: #d3e6ef;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.netzwerk-footer {
+    position: relative;
+
+    z-index: 10;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 14px 5%;
+
+    color: #3e5968;
+
+    background: #020609;
+
+    border-top: 1px solid #1e3542;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .navigation a,
+    .nav-dropdown-button {
+        padding: 14px 15px;
+
+        letter-spacing: 2px;
+    }
+
+    .pruefungen-hauptbereich {
+        padding: 45px 25px 35px;
+    }
+
+    .pruefung {
+        padding: 15px 20px;
+
+        gap: 15px;
+    }
+
 }
 
 
@@ -547,9 +858,77 @@ a.pruefung:hover {
 
 @media (max-width: 700px) {
 
+    .systemleiste-oben {
+        grid-template-columns: 1fr 1fr;
+
+        padding: 12px 15px;
+
+        gap: 12px;
+    }
+
+
+    .nexus-name {
+        grid-column: 1 / 3;
+        grid-row: 1;
+
+        font-size: 20px;
+
+        letter-spacing: 5px;
+    }
+
+
+    .systemstatus-kopf {
+        grid-column: 1;
+        grid-row: 2;
+
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+    }
+
+
+    .benutzer-info {
+        grid-column: 2;
+        grid-row: 2;
+
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+
+        text-align: right;
+    }
+
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+
+
+    .navigation a,
+    .nav-dropdown-button {
+        padding: 12px 10px;
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .nav-dropdown-inhalt {
+        left: 50%;
+
+        transform: translateX(-50%);
+    }
+
+
+    .nexus-wasserzeichen {
+        width: 500px;
+        height: 500px;
+    }
+
+
     .pruefungen-hauptbereich {
-        padding:
-            35px 12px 60px;
+        padding: 35px 12px 25px;
     }
 
 
@@ -558,40 +937,75 @@ a.pruefung:hover {
     }
 
 
-    .pruefungsmodul-kopf h1 {
-        font-size: 23px;
+    .pruefungsmodul-kopf {
+        margin-bottom: 25px;
+    }
 
-        letter-spacing: 4px;
+
+    .pruefungsmodul-kopf h1 {
+        font-size: 22px;
+
+        letter-spacing: 3px;
+
+        overflow-wrap: anywhere;
+    }
+
+
+    .pruefungsmodul-kopf > p:last-child {
+        font-size: 10px;
+
+        letter-spacing: 1px;
+    }
+
+
+    .bereich-bezeichnung {
+        font-size: 8px;
+
+        letter-spacing: 2px;
     }
 
 
     .pruefung {
-        min-height: 90px;
+        min-height: 95px;
 
-        padding: 13px 12px;
+        padding: 14px 12px;
 
         grid-template-columns:
-            32px 50px 1fr;
+            28px 45px minmax(0, 1fr);
 
-        gap: 10px;
+        gap: 8px 10px;
+    }
+
+
+    .pruefung-nummer {
+        font-size: 15px;
+
+        grid-row: 1 / 3;
     }
 
 
     .pruefung-symbol {
-        width: 45px;
-        height: 45px;
+        width: 42px;
+        height: 42px;
+
+        grid-row: 1 / 3;
+    }
+
+
+    .pruefung-info {
+        grid-column: 3;
     }
 
 
     .pruefung-info h2 {
         font-size: 12px;
 
-        letter-spacing: 2px;
+        letter-spacing: 1.5px;
     }
 
 
     .pruefung-info p {
-        font-size: 9px;
+        font-size: 11px;
     }
 
 
@@ -600,11 +1014,30 @@ a.pruefung:hover {
 
         min-width: 0;
 
-        margin-top: -4px;
+        font-size: 8px;
 
-        font-size: 7px;
+        letter-spacing: 1px;
 
         text-align: left;
+    }
+
+
+    .pruefung:not(.gesperrt):hover {
+        transform: none;
+    }
+
+
+    .reset-bereich {
+        padding: 10px 15px 30px;
+    }
+
+
+    .netzwerk-footer {
+        flex-direction: column;
+
+        gap: 6px;
+
+        text-align: center;
     }
 
 }

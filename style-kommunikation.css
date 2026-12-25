@@ -1,30 +1,47 @@
+
 /* =========================================
-   N.E.X.U.S. – INTERNES NETZWERK
+   N.E.X.U.S. – KOMMUNIKATION
    ========================================= */
 
-.netzwerk-seite {
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background-color: #020609;
+}
+
+body,
+.netzwerk-seite,
+.kommunikation-seite {
     min-height: 100vh;
     margin: 0;
 
-    background:
-        radial-gradient(
-            circle at center,
-            #0d1c29 0%,
-            #071019 50%,
-            #020609 100%
-        );
+    background: radial-gradient(
+        circle at center,
+        #0d1c29 0%,
+        #071019 50%,
+        #020609 100%
+    );
+
+    background-attachment: fixed;
 
     color: #d8e5ed;
-
     font-family: Arial, sans-serif;
 
     display: flex;
     flex-direction: column;
 }
 
+button,
+input {
+    font-family: inherit;
+}
+
 
 /* =========================================
-   OBERE SYSTEMLEISTE
+   SYSTEMLEISTE
    ========================================= */
 
 .systemleiste {
@@ -40,7 +57,6 @@
     box-shadow:
         0 5px 25px rgba(0, 0, 0, 0.5);
 }
-
 
 .systemleiste-oben {
     min-height: 75px;
@@ -59,7 +75,7 @@
 
 
 /* =========================================
-   STATUS LINKS
+   SYSTEMSTATUS LINKS
    ========================================= */
 
 .systemstatus-kopf {
@@ -71,10 +87,8 @@
     color: #718c9c;
 
     font-size: 9px;
-
     letter-spacing: 1.5px;
 }
-
 
 .systemstatus-kopf div {
     display: flex;
@@ -83,11 +97,9 @@
     gap: 5px;
 }
 
-
 .systemstatus-kopf strong {
     color: #7caf91;
 }
-
 
 .status-punkt {
     width: 6px;
@@ -105,7 +117,7 @@
 
 
 /* =========================================
-   N.E.X.U.S. OBEN MITTIG
+   N.E.X.U.S. MITTIG
    ========================================= */
 
 .nexus-name {
@@ -113,11 +125,9 @@
 
     font-size: 25px;
     font-weight: bold;
-
     letter-spacing: 7px;
 
     text-align: center;
-
     white-space: nowrap;
 }
 
@@ -137,10 +147,8 @@
     color: #718c9c;
 
     font-size: 9px;
-
     letter-spacing: 1.5px;
 }
-
 
 .benutzer-info strong {
     color: #c1d9e5;
@@ -150,23 +158,14 @@
 /* =========================================
    NAVIGATION
    ========================================= */
-.navigation .nav-aktiv {
-    color: #c7deea;
-
-    border-bottom-color: #5685a0;
-
-    background: rgba(70,120,150,0.06);
-}
 
 .navigation {
     display: flex;
-
     justify-content: center;
 
     border-top:
         1px solid rgba(70, 110, 135, 0.22);
 }
-
 
 .navigation a {
     padding: 14px 30px;
@@ -176,7 +175,6 @@
     text-decoration: none;
 
     font-size: 11px;
-
     letter-spacing: 3px;
 
     transition: 0.25s;
@@ -184,7 +182,6 @@
     border-bottom:
         2px solid transparent;
 }
-
 
 .navigation a:hover {
     color: #d0e4ed;
@@ -195,8 +192,18 @@
     border-bottom-color: #5685a0;
 }
 
+.navigation .nav-aktiv {
+    color: #c7deea;
+
+    border-bottom-color: #5685a0;
+
+    background:
+        rgba(70, 120, 150, 0.06);
+}
+
+
 /* =========================================
-   DROPDOWN – AUS- UND WEITERBILDUNG
+   DROPDOWN
    ========================================= */
 
 .nav-dropdown {
@@ -205,35 +212,32 @@
     display: flex;
 }
 
-
 .nav-dropdown-button {
     padding: 14px 30px;
 
     background: transparent;
 
     border: none;
-    border-bottom: 2px solid transparent;
+
+    border-bottom:
+        2px solid transparent;
 
     color: #8ca8b8;
 
     font-family: inherit;
 
     font-size: 11px;
-
     letter-spacing: 3px;
 
     cursor: pointer;
-
     transition: 0.25s;
 }
-
 
 .dropdown-pfeil {
     margin-left: 8px;
 
     font-size: 7px;
 }
-
 
 .nav-dropdown-button:hover {
     color: #d0e4ed;
@@ -243,9 +247,6 @@
 
     border-bottom-color: #5685a0;
 }
-
-
-/* Ausgeklapptes Menü */
 
 .nav-dropdown-inhalt {
     position: absolute;
@@ -263,12 +264,10 @@
     border: 1px solid #29485a;
 
     box-shadow:
-        0 8px 20px
-        rgba(0, 0, 0, 0.45);
+        0 8px 20px rgba(0, 0, 0, 0.45);
 
     z-index: 100;
 }
-
 
 .nav-dropdown-inhalt a {
     display: block;
@@ -280,14 +279,12 @@
     text-decoration: none;
 
     font-size: 10px;
-
     letter-spacing: 2px;
 
     white-space: nowrap;
 
     border-bottom: none;
 }
-
 
 .nav-dropdown-inhalt a:hover {
     color: #d0e4ed;
@@ -296,196 +293,369 @@
         rgba(70, 120, 150, 0.12);
 }
 
-
-/* Menü öffnen */
-
 .nav-dropdown.offen .nav-dropdown-inhalt {
     display: block;
 }
-
 
 .nav-dropdown.offen .dropdown-pfeil {
     display: inline-block;
 
     transform: rotate(180deg);
 }
-/* ========================================
-   KOMMUNIKATION – HAUPTBEREICH
-   ======================================== */
+
+
+/* =========================================
+   HINTERGRUNDLOGO
+   ========================================= */
+
+.nexus-wasserzeichen {
+    position: fixed;
+
+    width: 700px;
+    height: 700px;
+
+    max-width: 100vw;
+
+    left: 50%;
+    top: 55%;
+
+    transform:
+        translate(-50%, -50%);
+
+    background-image:
+        url("nexus-logo.png");
+
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    opacity: 0.07;
+
+    filter: grayscale(20%);
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   HAUPTBEREICH
+   ========================================= */
 
 .kommunikation-hauptbereich {
     position: relative;
+
     flex: 1;
+
     width: 100%;
     max-width: 1200px;
+
     margin: 0 auto;
+
     padding: 55px 190px 80px 40px;
-    box-sizing: border-box;
+
+    background: transparent;
 }
 
 .kommunikation-inhalt {
     position: relative;
+
     z-index: 2;
+
+    width: 100%;
     max-width: 800px;
+
     margin: 0 auto;
 }
+
+
+/* =========================================
+   PRÜFUNGSÜBERSCHRIFT
+   ========================================= */
 
 .pruefungs-kopf {
     margin-bottom: 35px;
 }
 
 .pruefungs-nummer {
-    color: #557789;
+    margin: 0 0 8px;
+
+    color: #66889b;
+
     font-size: 9px;
     letter-spacing: 4px;
 }
 
 .pruefungs-kopf h1 {
-    color: #d3e6ef;
-    font-size: 32px;
-    letter-spacing: 7px;
     margin: 8px 0;
+
+    color: #d3e6ef;
+
+    font-size: 32px;
+    font-weight: bold;
+
+    letter-spacing: 7px;
+
+    text-shadow:
+        0 0 15px rgba(100, 160, 190, 0.18);
 }
 
 .pruefungs-beschreibung {
-    color: #718c9c;
+    color: #9eb7c5;
+
     font-size: 11px;
     letter-spacing: 2px;
 }
 
-/* ========================================
-   AUFGABENFENSTER
-   ======================================== */
+
+/* =========================================
+   AUFTRAGSFENSTER
+   ========================================= */
 
 .auftragsfenster {
+    width: 100%;
+
     padding: 30px;
+
     margin-bottom: 25px;
-    background: rgba(4, 13, 20, 0.82);
-    border: 1px solid #31566d;
+
+    background:
+        rgba(4, 13, 20, 0.78);
+
+    border:
+        1px solid rgba(70, 110, 135, 0.55);
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.25);
 }
 
 .fenster-titel {
     margin: 0 0 25px;
-    color: #66899b;
+
+    color: #66889b;
+
     font-size: 10px;
     letter-spacing: 3px;
+
+    line-height: 1.6;
 }
 
 .aufgaben-text {
-    color: #c6dce7;
-    font-size: 15px;
-    line-height: 1.7;
+    color: #9eb7c5;
+
+    font-size: 14px;
+    line-height: 1.8;
+
     margin-bottom: 25px;
 }
 
+
+/* =========================================
+   AUDIOPLAYER
+   ========================================= */
+
 .auftragsfenster audio {
     display: block;
+
     width: 100%;
+    max-width: 420px;
+
     margin: 20px 0 30px;
+
+    color-scheme: dark;
 }
+
+
+/* =========================================
+   SYSTEMBUTTONS
+   ========================================= */
 
 .nexus-button {
     display: inline-block;
-    padding: 13px 25px;
-    background: rgba(13, 35, 48, 0.9);
-    border: 1px solid #4d7890;
-    color: #bcd6e3;
+
+    padding: 13px 22px;
+
+    background:
+        rgba(35, 65, 82, 0.35);
+
+    border: 1px solid #416b82;
+    border-radius: 0;
+
+    color: #c4dce7;
+
     font-family: inherit;
+
     font-size: 10px;
     letter-spacing: 2px;
+
     text-decoration: none;
+
     cursor: pointer;
+    transition: 0.25s;
 }
 
 .nexus-button:hover {
-    background: rgba(24, 55, 72, 0.95);
-    border-color: #76a1b8;
+    background:
+        rgba(70, 120, 150, 0.22);
+
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
 }
 
 .nexus-button:disabled {
     opacity: 0.5;
+
     cursor: default;
 }
 
-.versteckt {
-    display: none !important;
-}
+
+/* =========================================
+   FEHLERMELDUNGEN
+   ========================================= */
 
 .fehlermeldung {
     display: none;
-    color: #c88989;
-    font-size: 11px;
+
     margin-top: 15px;
+
+    color: #c98484;
+
+    font-size: 12px;
+
+    line-height: 1.6;
+    letter-spacing: 1px;
 }
 
-/* ========================================
+
+/* =========================================
    DIGITALER ZAHLENSCHALTER
-   ======================================== */
+   ========================================= */
 
 .zahlenschalter {
     display: flex;
+
     justify-content: center;
+
     gap: 15px;
+
     margin: 35px 0;
 }
 
 .zahlenrad {
     display: flex;
     flex-direction: column;
+
     align-items: center;
-    width: 75px;
-    padding: 12px 5px;
+
+    width: 80px;
+
+    padding: 12px 8px;
+
     background: #061019;
+
     border: 1px solid #42677c;
+
+    box-shadow:
+        inset 0 0 15px rgba(0, 0, 0, 0.35);
 }
 
 .rad-wert {
     display: block;
+
     padding: 18px 0;
+
     color: #d3e6ef;
+
     font-size: 34px;
     font-weight: bold;
+
     font-family: monospace;
+
+    text-shadow:
+        0 0 12px rgba(100, 160, 190, 0.3);
 }
 
 .rad-plus,
 .rad-minus {
-    width: 45px;
+    width: 48px;
     height: 35px;
-    background: rgba(20, 48, 65, 0.9);
-    border: 1px solid #31566d;
-    color: #c6dce7;
+
+    background:
+        rgba(35, 65, 82, 0.35);
+
+    border: 1px solid #416b82;
+
+    color: #c4dce7;
+
     font-size: 23px;
+
     cursor: pointer;
+    transition: 0.25s;
 }
 
 .rad-plus:hover,
 .rad-minus:hover {
-    background: #29485a;
+    background: #183243;
+
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
 }
 
 .rad-plus:disabled,
 .rad-minus:disabled {
     opacity: 0.4;
+
     cursor: default;
 }
 
-/* ========================================
-   NACHRICHTEN UND EINGABEN
-   ======================================== */
+
+/* Erfolgreich entsperrter Schalter */
+
+.zahlenschalter.entsperrt .zahlenrad {
+    border-color: #547e67;
+}
+
+.zahlenschalter.entsperrt .rad-wert {
+    color: #7caf91;
+
+    text-shadow:
+        0 0 12px rgba(121, 169, 142, 0.3);
+}
+
+
+/* =========================================
+   ERGEBNISBEREICHE
+   ========================================= */
 
 .ergebnis-bereich {
     margin-top: 35px;
+
     padding-top: 25px;
+
     border-top: 1px solid #31566d;
 }
 
 .geheime-nachricht {
-    color: #c6dce7;
-    font-size: 18px;
-    line-height: 1.6;
     margin: 25px 0;
+
+    color: #9eb7c5;
+
+    font-size: 14px;
+
+    font-style: italic;
+
+    line-height: 1.8;
 }
+
+
+/* =========================================
+   EINGABEFELDER
+   ========================================= */
 
 .eingabe-gruppe {
     margin-bottom: 22px;
@@ -493,170 +663,521 @@
 
 .eingabe-gruppe label {
     display: block;
+
+    margin-bottom: 10px;
+
     color: #718c9c;
+
     font-size: 10px;
     letter-spacing: 2px;
-    margin-bottom: 10px;
 }
 
 .eingabe-gruppe input {
     width: 100%;
     max-width: 430px;
-    box-sizing: border-box;
-    padding: 13px;
-    background: #061019;
+
+    padding: 13px 15px;
+
+    background: #050e16;
+
     border: 1px solid #31566d;
+    border-radius: 0;
+
     color: #d3e6ef;
+
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
+
+    outline: none;
 }
 
 .eingabe-gruppe input:focus {
-    outline: 1px solid #6b98af;
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 12px rgba(70, 130, 160, 0.2);
 }
 
-.erfolg-text,
-.abschluss-status {
+.eingabe-gruppe input:disabled {
+    opacity: 0.65;
+}
+
+
+/* =========================================
+   BESTÄTIGUNGSCODE
+   ========================================= */
+
+.erfolg-text {
     color: #7caf91;
+
     font-size: 13px;
     font-weight: bold;
+
     letter-spacing: 2px;
 }
 
 .bestaetigungscode {
-    color: #bcd6e3;
-    font-size: 15px;
+    margin: 25px 0 30px;
+
+    color: #9eb7c5;
+
+    font-size: 12px;
+
     letter-spacing: 2px;
-    margin: 20px 0 30px;
 }
 
-/* ========================================
-   HINWEISLEISTE
-   ======================================== */
+.bestaetigungscode strong {
+    display: block;
 
-.hinweisleiste {
-    position: absolute;
-    z-index: 5;
-    top: 60px;
-    right: 25px;
-    width: 145px;
-    padding: 18px;
-    box-sizing: border-box;
-    background: rgba(3, 11, 17, 0.9);
-    border: 1px solid rgba(65, 105, 125, 0.55);
+    margin-top: 15px;
+
+    color: #d3e6ef;
+
+    font-family: monospace;
+    font-size: 30px;
+
+    letter-spacing: 8px;
 }
 
-.hinweisleiste-titel {
-    margin: 0 0 15px;
-    color: #607f91;
-    font-size: 9px;
-    letter-spacing: 3px;
-    text-align: center;
-}
 
-.hinweis-button {
-    width: 100%;
-    margin: 5px 0;
-    padding: 12px 5px;
-    background: rgba(10, 28, 39, 0.8);
-    border: 1px solid #31566d;
-    color: #8faab8;
-    font-family: inherit;
-    font-size: 9px;
-    letter-spacing: 2px;
-    cursor: pointer;
-}
+/* =========================================
+   HINWEISBUTTONS
+   ========================================= */
 
-/* ========================================
-   HINWEISFENSTER
-   ======================================== */
-
-.hinweis-fenster {
+.hinweis-buttons {
     position: fixed;
-    z-index: 1000;
-    inset: 0;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    background: rgba(0, 4, 7, 0.75);
-}
 
-.hinweis-dialog {
-    width: 100%;
-    max-width: 500px;
-    box-sizing: border-box;
-    padding: 25px;
-    background: #061019;
-    border: 1px solid #42677c;
-}
+    right: 30px;
+    top: 50%;
 
-.hinweis-dialog-kopf {
+    transform: translateY(-50%);
+
+    z-index: 100;
+
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #31566d;
-    color: #9bb9c7;
-    font-size: 10px;
-    letter-spacing: 3px;
+    flex-direction: column;
+
+    gap: 15px;
 }
 
-#hinweis-schliessen {
-    background: none;
-    border: none;
-    color: #809dab;
-    font-size: 25px;
+.hinweis-buttons button {
+    width: 45px;
+    height: 45px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    border: 1px solid #416b82;
+
+    background:
+        rgba(4, 13, 20, 0.95);
+
+    color: #c4dce7;
+
+    font-family: inherit;
+    font-size: 16px;
+
     cursor: pointer;
+    transition: 0.25s;
+}
+
+.hinweis-buttons button:hover {
+    background: #183243;
+
+    border-color: #7ba7bf;
+
+    box-shadow:
+        0 0 15px rgba(70, 130, 160, 0.3);
+}
+
+
+/* =========================================
+   HINWEISFENSTER
+   ========================================= */
+
+#hinweis-fenster {
+    position: fixed;
+
+    right: 90px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 200;
+
+    width: 340px;
+
+    max-width: calc(100vw - 110px);
+    max-height: 85vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 25px;
+
+    background: #08141e;
+
+    border: 1px solid #416b82;
+    border-radius: 0;
+
+    color: #9eb7c5;
+
+    box-shadow:
+        0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+#hinweis-titel {
+    margin: 0 25px 20px 0;
+
+    color: #c4dce7;
+
+    font-size: 16px;
+    letter-spacing: 3px;
 }
 
 #hinweis-text {
-    margin: 25px 0 5px;
-    color: #b4cbd6;
+    margin: 0;
+
+    color: #9eb7c5;
+
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+
+    overflow-y: auto;
+
+    min-height: 0;
 }
 
-/* ========================================
+#hinweis-schliessen {
+    position: absolute;
+
+    top: 5px;
+    right: 10px;
+
+    background: transparent;
+
+    border: none;
+
+    color: #9eb7c5;
+
+    font-size: 24px;
+
+    cursor: pointer;
+}
+
+#hinweis-schliessen:hover {
+    color: #d3e6ef;
+}
+
+
+/* =========================================
+   HINWEIS-NAVIGATION
+   ========================================= */
+
+.hinweis-navigation {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 25px;
+}
+
+.hinweis-navigation .nexus-button {
+    padding: 10px 15px;
+}
+
+#hinweis-weiter {
+    margin-left: auto;
+}
+
+#hinweis-zurueck {
+    margin-right: auto;
+}
+
+#hinweis-fenster[hidden],
+.hinweis-navigation button[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   PRÜFUNGSABSCHLUSS
+   ========================================= */
+
+#abschluss-bereich {
+    border-color: #547e67;
+}
+
+.abschluss-status {
+    color: #7caf91;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   AUSGEBLENDETE ELEMENTE
+   ========================================= */
+
+.versteckt {
+    display: none !important;
+}
+
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.netzwerk-footer {
+    position: relative;
+
+    z-index: 10;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    padding: 14px 5%;
+
+    color: #3e5968;
+
+    background: #020609;
+
+    border-top: 1px solid #1e3542;
+
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 1000px) {
+
+    .navigation a,
+    .nav-dropdown-button {
+        padding: 14px 15px;
+
+        letter-spacing: 2px;
+    }
+
+    .kommunikation-hauptbereich {
+        padding: 45px 85px 55px 25px;
+    }
+
+    .hinweis-buttons {
+        right: 15px;
+    }
+
+    #hinweis-fenster {
+        right: 75px;
+    }
+
+}
+
+
+/* =========================================
    HANDY
-   ======================================== */
+   ========================================= */
 
 @media (max-width: 700px) {
+
+    .systemleiste-oben {
+        grid-template-columns: 1fr 1fr;
+
+        padding: 12px 15px;
+
+        gap: 12px;
+    }
+
+    .nexus-name {
+        grid-column: 1 / 3;
+        grid-row: 1;
+
+        font-size: 20px;
+
+        letter-spacing: 5px;
+    }
+
+    .systemstatus-kopf {
+        grid-column: 1;
+        grid-row: 2;
+
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+    }
+
+    .benutzer-info {
+        grid-column: 2;
+        grid-row: 2;
+
+        font-size: 7px;
+
+        letter-spacing: 0.5px;
+
+        text-align: right;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+
+    .navigation a,
+    .nav-dropdown-button {
+        padding: 12px 10px;
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .nav-dropdown-inhalt {
+        left: 50%;
+
+        transform: translateX(-50%);
+    }
+
+    .nexus-wasserzeichen {
+        width: 500px;
+        height: 500px;
+    }
+
     .kommunikation-hauptbereich {
-        padding: 35px 15px 60px;
+        padding: 35px 60px 40px 12px;
     }
 
     .pruefungs-kopf h1 {
-        font-size: 24px;
-        letter-spacing: 4px;
+        font-size: 20px;
+
+        letter-spacing: 2px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .pruefungs-beschreibung {
+        font-size: 10px;
+
+        letter-spacing: 1px;
     }
 
     .auftragsfenster {
-        padding: 22px 18px;
+        padding: 20px 15px;
+    }
+
+    .fenster-titel {
+        font-size: 9px;
+
+        letter-spacing: 2px;
+
+        overflow-wrap: anywhere;
+    }
+
+    .aufgaben-text {
+        font-size: 13px;
     }
 
     .zahlenschalter {
+        gap: 8px;
+    }
+
+    .zahlenrad {
+        width: 60px;
+
+        min-width: 0;
+
+        padding: 8px 4px;
+    }
+
+    .rad-wert {
+        font-size: 28px;
+    }
+
+    .rad-plus,
+    .rad-minus {
+        width: 100%;
+
+        max-width: 38px;
+
+        height: 30px;
+    }
+
+    .eingabe-gruppe input {
+        max-width: 100%;
+
+        font-size: 16px;
+    }
+
+    .nexus-button {
+        max-width: 100%;
+
+        padding: 12px 15px;
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .hinweis-buttons {
+        right: 10px;
+
         gap: 10px;
     }
 
-    .hinweisleiste {
-        position: relative;
-        top: auto;
-        right: auto;
-        width: 100%;
-        margin-top: 30px;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 7px;
+    .hinweis-buttons button {
+        width: 36px;
+        height: 36px;
+
+        font-size: 13px;
     }
 
-    .hinweisleiste-titel {
-        grid-column: 1 / 4;
+    #hinweis-fenster {
+        right: 55px;
+
+        width: 280px;
+
+        max-width: calc(100vw - 70px);
+        max-height: 80vh;
+
+        padding: 20px 15px;
     }
 
-    .hinweis-button {
-        margin: 0;
-        font-size: 8px;
+    #hinweis-titel {
+        font-size: 14px;
+    }
+
+    #hinweis-text {
+        font-size: 13px;
+    }
+
+    .hinweis-navigation .nexus-button {
+        padding: 10px;
+
+        font-size: 9px;
+
         letter-spacing: 1px;
     }
+
+    .netzwerk-footer {
+        flex-direction: column;
+
+        gap: 6px;
+
+        text-align: center;
+    }
+
 }

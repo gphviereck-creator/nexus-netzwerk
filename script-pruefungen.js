@@ -186,3 +186,29 @@ if (dropdown && dropdownButton) {
     );
 
 }
+// =====================================
+// PRÜFUNGSMODUL ZURÜCKSETZEN
+// =====================================
+
+const resetButton =
+    document.getElementById("reset-pruefungen");
+
+if (resetButton) {
+
+    resetButton.addEventListener("click", function () {
+
+        const bestaetigung = confirm(
+            "Möchtet ihr wirklich das gesamte Prüfungsmodul zurücksetzen?"
+        );
+
+        if (bestaetigung) {
+
+            localStorage.setItem("nexusFortschritt", "1");
+
+            window.location.reload();
+
+        }
+
+    });
+
+}
